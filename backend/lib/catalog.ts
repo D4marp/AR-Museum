@@ -40,7 +40,7 @@ type Row = {
   thumbnail_path: string | null; glb_path: string | null; usdz_path: string | null;
   audio_path: string | null; audio_duration_sec: number; audio_transcript: string;
   source_note: string; attribution: string; asset_version: number; model_scale: number;
-  is_featured: boolean; sort_order: number;
+  is_featured: boolean; sort_order: number; is_demo: boolean;
 };
 function present(row: Row) {
   return {
@@ -49,7 +49,7 @@ function present(row: Row) {
     category: row.categories?.name ?? '', category_slug: row.categories?.slug ?? '',
     thumbnail_url: publicUrl(row.thumbnail_path), audio_transcript: row.audio_transcript,
     source_note: row.source_note, attribution: row.attribution, is_featured: row.is_featured,
-    sort_order: row.sort_order, is_demo: false,
+    sort_order: row.sort_order, is_demo: row.is_demo,
     assets: { version: row.asset_version, glb_url: publicUrl(row.glb_path),
       usdz_url: publicUrl(row.usdz_path), audio_url: publicUrl(row.audio_path),
       audio_duration_sec: row.audio_duration_sec, model_scale: row.model_scale },

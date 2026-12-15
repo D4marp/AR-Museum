@@ -33,7 +33,7 @@ Gunakan **domain production**. URL per-deployment biasanya dikunci Deployment Pr
 ## B. Deploy dengan Supabase (data asli)
 
 1. Buat project Supabase. Region-nya harus berdekatan dengan region Vercel (project saat ini `eu-west-1`, Irlandia, dipasangkan dengan `dub1`).
-2. Di SQL Editor jalankan berurutan: `supabase/migrations/202612130001_foundation.sql`, `supabase/migrations/202612130002_storage.sql`, lalu `supabase/seed.sql`.
+2. Di SQL Editor tempel isi `supabase/setup_sql_editor.sql` (semua migration dan seed). Project yang sudah memakai skema lama cukup menjalankan `supabase/migrations/202612150001_demo_records.sql`.
 3. Tambahkan variabel di Vercel:
 
 | Nama | Nilai |
@@ -46,7 +46,7 @@ Gunakan **domain production**. URL per-deployment biasanya dikunci Deployment Pr
 
 4. Deploy ulang (Vercel Dashboard → Deployments → Redeploy, atau push ke `main`). Perubahan variabel baru berlaku setelah deploy ulang.
 
-**Katalog akan kosong pada awalnya.** Seed memasukkan 10 koleksi sebagai draft. Koleksi baru muncul setelah thumbnail, GLB, USDZ, audio, durasi, transkrip, sumber, dan atribusinya lengkap, lalu `is_active` diubah menjadi `true`. Lihat [CONTENT.md](CONTENT.md).
+**Koleksi yang tampil** adalah 10 data demo yang ditandai `is_demo` (muncul dengan label simulasi di app). Koleksi asli baru bisa aktif jika thumbnail, GLB, USDZ, audio, durasi, transkrip, sumber, dan atribusinya lengkap. Sebelum rilis resmi nonaktifkan data demo dengan `update public.collections set is_active=false where is_demo;`. Lihat [CONTENT.md](CONTENT.md).
 
 Bucket saat ini membatasi file maksimal 20 MB, jadi model 3D ratusan MB harus dikompres dulu.
 

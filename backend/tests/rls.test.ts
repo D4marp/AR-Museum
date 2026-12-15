@@ -26,17 +26,23 @@ beforeAll(async () => {
   `);
   await db.exec(await readFile(new URL('../../supabase/migrations/202612130001_foundation.sql', import.meta.url), 'utf8'));
   await db.exec(await readFile(new URL('../../supabase/migrations/202612130002_storage.sql', import.meta.url), 'utf8'));
+  await db.exec(await readFile(new URL('../../supabase/migrations/202612150001_demo_records.sql', import.meta.url), 'utf8'));
   await db.exec(await readFile(new URL('../../supabase/seed.sql', import.meta.url), 'utf8'));
   await db.exec(`insert into auth.users(id,raw_user_meta_data) values ('${userA}','{"display_name":"A"}'),('${userB}','{"display_name":"B"}');`);
 }, 30000);
 afterEach(async () => { await db.exec('reset role; reset request.jwt.claim.sub;'); });
 afterAll(async () => db.close());
 describe('catalogue and private-data RLS', () => {
-  it('keeps all ten seed records draft and prevents incomplete publication', async () => {
-    expect((await db.query('select id from public.collections')).rows).toHaveLength(10);
-    expect((await db.query('select id from public.collections where is_active')).rows).toHaveLength(0);
-    await expect(db.exec(`update public.collections set is_active=true where id='${active}'`)).rejects.toThrow();
-    await db.exec(`update public.collections set thumbnail_path='demo/thumb.webp', glb_path='demo/model.glb', usdz_path='demo/model.usdz', audio_path='demo/audio.mp3', audio_duration_sec=90, is_active=true where id='${active}'`);
+  it('publishes the ten demo records, while real records still need every asset', async () => {
+    expect((await db.query('select id from public.collections where is_demo and is_active')).rows).toHaveLength(10);
+    // Dropping the demo flag from an asset-less record must be refused.
+    await expect(db.exec(`update public.collections set is_demo=false where id='${active}'`)).rejects.toThrow();
+    await db.exec(`insert into public.collections(code,slug,name,category_id) values ('MUSEUM-011','real-1','Real draft','20000000-0000-4000-8000-000000000001')`);
+    await expect(db.exec("update public.collections set is_active=true where code='MUSEUM-011'")).rejects.toThrow();
+    await db.exec("delete from public.collections where code='MUSEUM-011'");
+    // Keep one record (now a complete real one) public and the rest draft for the visitor tests below.
+    await db.exec(`update public.collections set is_active=false where id<>'${active}'`);
+    await db.exec(`update public.collections set is_demo=false, thumbnail_path='demo/thumb.webp', glb_path='demo/model.glb', usdz_path='demo/model.usdz', audio_path='demo/audio.mp3', audio_duration_sec=90 where id='${active}'`);
   });
   it('guest reads active only, cannot write catalogue or read profiles', async () => {
     await db.exec('set role anon');
@@ -76,5 +82,26 @@ describe('catalogue and private-data RLS', () => {
       const column = table === 'profiles' ? 'id' : 'user_id';
       expect((await db.query(`select * from public.${table} where ${column}='${userA}'`)).rows).toHaveLength(0);
     }
+  });
+});
+
+describe('upgrade of a project that still has the draft seed', () => {
+  it('flags the old draft rows as demo, strips the suffix and publishes them', async () => {
+    const old = new PGlite();
+    await old.exec(`create role anon nologin; create role authenticated nologin; create schema auth;
+      create table auth.users (id uuid primary key, raw_user_meta_data jsonb default '{}'::jsonb);
+      create function auth.uid() returns uuid language sql stable as \$\$ select null::uuid \$\$;
+      create schema storage; create table storage.buckets (id text primary key, name text, public bool, file_size_limit bigint, allowed_mime_types text[]);`);
+    await old.exec(await readFile(new URL('../../supabase/migrations/202612130001_foundation.sql', import.meta.url), 'utf8'));
+    await old.exec(`insert into public.categories(id,slug,name) values ('20000000-0000-4000-8000-000000000001','tekstil','Tekstil');
+      insert into public.collections(id,code,slug,name,category_id) values
+      ('10000000-0000-4000-8000-000000000001','MUSEUM-001','demo-1','Kain Sasirangan (contoh demo)','20000000-0000-4000-8000-000000000001'),
+      ('10000000-0000-4000-8000-0000000000aa','MUSEUM-050','real-50','Koleksi asli (contoh demo)','20000000-0000-4000-8000-000000000001');`);
+    await old.exec(await readFile(new URL('../../supabase/migrations/202612150001_demo_records.sql', import.meta.url), 'utf8'));
+    expect((await old.query('select name,is_demo,is_active from public.collections order by code')).rows).toEqual([
+      { name: 'Kain Sasirangan', is_demo: true, is_active: true },
+      { name: 'Koleksi asli (contoh demo)', is_demo: false, is_active: false },
+    ]);
+    await old.close();
   });
 });

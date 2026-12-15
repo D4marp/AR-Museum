@@ -8,7 +8,7 @@ Fondasi dan alur mobile dasar sudah diimplementasikan. Ini **belum MVP P0 lengka
 
 - Flutter: onboarding dapat dilewati, navigasi lima tujuan, beranda, katalog dengan pencarian/filter, kamera QR/Code 128 dan kode manual, detail/transkrip, favorit/riwayat guest lokal, cache metadata, profil tamu dan bantuan.
 - API: status, health, museum, kategori, katalog aktif, detail dan lookup kode. Error envelope, ETag, validasi, cache publik; tidak ada endpoint akun yang pura-pura berfungsi.
-- SQL: tabel, constraint, index, profile trigger, RLS kepemilikan, bucket publik/private. Sepuluh seed **draft**, aktivasi ditolak jika metadata aset wajib belum lengkap.
+- SQL: tabel, constraint, index, profile trigger, RLS kepemilikan, bucket publik/private. Sepuluh seed bertanda **demo** (`is_demo`) dan aktif tanpa media; koleksi asli tetap ditolak aktivasinya jika metadata aset wajib belum lengkap.
 - Desain: warna PRD, font Lora dan Plus Jakarta Sans dibundel beserta OFL, resource bahasa Indonesia; resource Inggris disiapkan tetapi belum diterjemahkan/diaktifkan.
 
 ## Menjalankan demo lokal
@@ -36,8 +36,8 @@ Buka `http://localhost:3000` untuk status dan `/api/v1/collections` untuk JSON d
 
 ## Menghubungkan Supabase / Vercel
 
-1. Buat project Supabase. Jalankan migrations berurutan melalui SQL Editor, lalu `supabase/seed.sql`. Migration ini belum otomatis diterapkan ke layanan mana pun.
-2. Seed tidak mempublikasikan koleksi. Isi aset, hak distribusi, transkrip, sumber, dan metadata yang diverifikasi sebelum mengaktifkan baris. Lihat [panduan konten](docs/CONTENT.md).
+1. Buat project Supabase. Untuk project kosong, tempel `supabase/setup_sql_editor.sql` ke SQL Editor (berisi semua migration dan seed; dibuat oleh `scripts/bundle-sql.mjs`). Migration ini belum otomatis diterapkan ke layanan mana pun.
+2. Seed hanya berisi 10 koleksi demo. Sebelum rilis resmi nonaktifkan: `update public.collections set is_active=false where is_demo;`. Isi aset, hak distribusi, transkrip, sumber, dan metadata yang diverifikasi sebelum mengaktifkan baris. Lihat [panduan konten](docs/CONTENT.md).
 3. Di backend: set `DEMO_MODE=false`, `SUPABASE_URL`, dan `SUPABASE_PUBLISHABLE_KEY`. Request publik memakai key publishable sehingga tetap tunduk pada RLS. Secret administratif dicadangkan untuk tahap akun, tidak digunakan oleh katalog.
 4. Deploy Vercel dengan root directory `backend`; langkah lengkap ada di [panduan deploy](docs/DEPLOY_VERCEL.md). Aktifkan aturan rate limit platform sebelum endpoint dibuka untuk publik; belum ada rate limit lintas instance dalam kode.
 5. Jalankan Flutter dengan API HTTPS yang benar:

@@ -15,7 +15,7 @@ function production(reply: () => Response) {
 const row = {
   id: '10000000-0000-4000-8000-000000000001', code: 'MUSEUM-001', slug: 'a', name: 'A',
   categories: { name: 'Seni', slug: 'seni' }, thumbnail_path: 'a/thumb.webp', glb_path: 'a/model.glb',
-  usdz_path: null, audio_path: null, audio_duration_sec: 0, asset_version: 2, model_scale: 1,
+  usdz_path: null, audio_path: null, audio_duration_sec: 0, asset_version: 2, model_scale: 1, is_demo: true, is_featured: false, sort_order: 0,
 };
 describe('Supabase mode', () => {
   it('reads active rows only and turns storage paths into public URLs', async () => {
@@ -24,7 +24,7 @@ describe('Supabase mode', () => {
     expect(res.status).toBe(200);
     const body = await res.json();
     expect(body.meta.demo).toBe(false);
-    expect(body.data[0]).toMatchObject({ category: 'Seni', is_demo: false,
+    expect(body.data[0]).toMatchObject({ category: 'Seni', is_demo: true,
       thumbnail_url: 'https://example.supabase.co/storage/v1/object/public/museum-public/a/thumb.webp',
       assets: { version: 2, usdz_url: null } });
     expect(String(fake.mock.calls[0][0])).toContain('is_active=eq.true');
