@@ -1,0 +1,80 @@
+import { readFile } from 'node:fs/promises';
+import { PGlite } from '@electric-sql/pglite';
+import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
+
+// Real PostgreSQL semantics in-process; auth/storage scaffolding stands in for Supabase.
+// Supabase deployment and storage delivery still require environment integration tests.
+const db = new PGlite();
+const userA = '30000000-0000-4000-8000-000000000001';
+const userB = '30000000-0000-4000-8000-000000000002';
+const active = '10000000-0000-4000-8000-000000000001';
+const draft = '10000000-0000-4000-8000-000000000002';
+async function asUser(id: string) {
+  await db.exec(`set role authenticated; select set_config('request.jwt.claim.sub','${id}',false);`);
+}
+beforeAll(async () => {
+  await db.exec(`
+    create role anon nologin;
+    create role authenticated nologin;
+    create schema auth;
+    create table auth.users (id uuid primary key, raw_user_meta_data jsonb default '{}'::jsonb);
+    create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid $$;
+    grant usage on schema auth, public to anon, authenticated;
+    grant execute on function auth.uid() to anon, authenticated;
+    create schema storage;
+    create table storage.buckets (id text primary key, name text, public bool, file_size_limit bigint, allowed_mime_types text[]);
+  `);
+  await db.exec(await readFile(new URL('../../supabase/migrations/202612130001_foundation.sql', import.meta.url), 'utf8'));
+  await db.exec(await readFile(new URL('../../supabase/migrations/202612130002_storage.sql', import.meta.url), 'utf8'));
+  await db.exec(await readFile(new URL('../../supabase/seed.sql', import.meta.url), 'utf8'));
+  await db.exec(`insert into auth.users(id,raw_user_meta_data) values ('${userA}','{"display_name":"A"}'),('${userB}','{"display_name":"B"}');`);
+}, 30000);
+afterEach(async () => { await db.exec('reset role; reset request.jwt.claim.sub;'); });
+afterAll(async () => db.close());
+describe('catalogue and private-data RLS', () => {
+  it('keeps all ten seed records draft and prevents incomplete publication', async () => {
+    expect((await db.query('select id from public.collections')).rows).toHaveLength(10);
+    expect((await db.query('select id from public.collections where is_active')).rows).toHaveLength(0);
+    await expect(db.exec(`update public.collections set is_active=true where id='${active}'`)).rejects.toThrow();
+    await db.exec(`update public.collections set thumbnail_path='demo/thumb.webp', glb_path='demo/model.glb', usdz_path='demo/model.usdz', audio_path='demo/audio.mp3', audio_duration_sec=90, is_active=true where id='${active}'`);
+  });
+  it('guest reads active only, cannot write catalogue or read profiles', async () => {
+    await db.exec('set role anon');
+    expect((await db.query('select id from public.collections')).rows).toEqual([{ id: active }]);
+    await expect(db.exec(`update public.collections set name='tampered'`)).rejects.toThrow();
+    await expect(db.exec('select * from public.profiles')).rejects.toThrow();
+  });
+  it('profile trigger creates owners; user A cannot read or edit B', async () => {
+    await asUser(userA);
+    expect((await db.query('select id from public.profiles')).rows).toEqual([{ id: userA }]);
+    await db.exec(`update public.profiles set display_name='wrong' where id='${userB}'`);
+    await db.exec(`update public.profiles set display_name='Updated A' where id='${userA}'`);
+    await db.exec('reset role');
+    expect((await db.query(`select display_name from public.profiles where id='${userB}'`)).rows).toEqual([{ display_name: 'B' }]);
+  });
+  it('favorite inserts enforce owner and active collection, with no duplicate favorite', async () => {
+    await asUser(userA);
+    await expect(db.exec(`insert into public.favorites(user_id,collection_id) values ('${userB}','${active}')`)).rejects.toThrow();
+    await expect(db.exec(`insert into public.favorites(user_id,collection_id) values ('${userA}','${draft}')`)).rejects.toThrow();
+    await db.exec(`insert into public.favorites(user_id,collection_id) values ('${userA}','${active}')`);
+    await expect(db.exec(`insert into public.favorites(user_id,collection_id) values ('${userA}','${active}')`)).rejects.toThrow();
+    await db.exec('reset role'); await asUser(userB);
+    expect((await db.query('select * from public.favorites')).rows).toHaveLength(0);
+    await db.exec(`delete from public.favorites where user_id='${userA}'`);
+    await db.exec('reset role');
+    expect((await db.query('select * from public.favorites')).rows).toHaveLength(1);
+  });
+  it('history is isolated and deleting an auth user cascades private data', async () => {
+    await asUser(userA);
+    const event = '40000000-0000-4000-8000-000000000001';
+    await expect(db.exec(`insert into public.visit_histories(id,user_id,collection_id,visited_at) values ('${event}','${userB}','${active}',now())`)).rejects.toThrow();
+    await db.exec(`insert into public.visit_histories(id,user_id,collection_id,visited_at) values ('${event}','${userA}','${active}',now())`);
+    await db.exec('reset role'); await asUser(userB);
+    expect((await db.query('select * from public.visit_histories')).rows).toHaveLength(0);
+    await db.exec('reset role'); await db.exec(`delete from auth.users where id='${userA}'`);
+    for (const table of ['profiles','favorites','visit_histories']) {
+      const column = table === 'profiles' ? 'id' : 'user_id';
+      expect((await db.query(`select * from public.${table} where ${column}='${userA}'`)).rows).toHaveLength(0);
+    }
+  });
+});

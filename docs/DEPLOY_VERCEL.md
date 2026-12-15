@@ -1,0 +1,62 @@
+# Deploy backend ke Vercel
+
+Semua perintah dijalankan dari folder `backend`. Di PowerShell yang memblokir `npm.ps1`, pakai `npm.cmd` / `npx.cmd`.
+
+## Yang sudah disiapkan
+
+| File | Fungsi |
+|---|---|
+| `vercel.json` | Framework Next.js, region `dub1` (Dublin, dekat database) |
+| `package.json` | Node `24.x`, perintah `verify:deploy` |
+| `.vercelignore` | `.env*`, `node_modules`, dan tes tidak ikut diunggah |
+| `next.config.ts` | Header keamanan dasar |
+
+## A. Deploy mode demo (tanpa database)
+
+Cocok untuk memperlihatkan app ke klien. Data yang tampil adalah 10 koleksi contoh.
+
+```powershell
+cd backend
+npx vercel login                        # login akun Vercel Anda
+npx vercel link                         # buat project baru, direktori "./"
+npx vercel env add DEMO_MODE production # isi: true
+npx vercel --prod
+npm run verify:deploy -- https://NAMA-PROJECT.vercel.app
+```
+
+Gunakan **domain production** yang ditampilkan Vercel. URL per-deployment biasanya dikunci Deployment Protection sehingga app mobile tidak bisa mengaksesnya.
+
+## B. Deploy dengan Supabase (data asli)
+
+1. Buat project Supabase. Region-nya harus berdekatan dengan region Vercel (project saat ini `eu-west-1`, Irlandia, dipasangkan dengan `dub1`).
+2. Di SQL Editor jalankan berurutan: `supabase/migrations/202612130001_foundation.sql`, `supabase/migrations/202612130002_storage.sql`, lalu `supabase/seed.sql`.
+3. Tambahkan variabel di Vercel:
+
+| Nama | Nilai |
+|---|---|
+| `DEMO_MODE` | `false` |
+| `SUPABASE_URL` | URL project Supabase |
+| `SUPABASE_PUBLISHABLE_KEY` | Publishable key (`sb_publishable_...`) |
+
+`SUPABASE_SECRET_KEY` tidak dipakai backend ini, jadi jangan diisi.
+
+4. Deploy ulang (`npx vercel --prod`). Perubahan variabel baru berlaku setelah deploy ulang.
+
+**Katalog akan kosong pada awalnya.** Seed memasukkan 10 koleksi sebagai draft. Koleksi baru muncul setelah thumbnail, GLB, USDZ, audio, durasi, transkrip, sumber, dan atribusinya lengkap, lalu `is_active` diubah menjadi `true`. Lihat [CONTENT.md](CONTENT.md).
+
+Bucket saat ini membatasi file maksimal 20 MB, jadi model 3D ratusan MB harus dikompres dulu.
+
+## Sebelum dibuka untuk umum
+
+- **Rate limit:** Vercel Dashboard → Firewall → tambah aturan untuk path yang diawali `/api/v1`. Pengunjung di Wi-Fi museum berbagi satu IP publik, jadi batas per IP harus longgar (misalnya mulai dari 600 request per menit), lalu disesuaikan dari data pemakaian.
+- **Paket:** Vercel Hobby hanya untuk pemakaian non-komersial. Proyek berbayar untuk klien umumnya perlu paket Pro.
+- **Log:** jika API menjawab 503, penyebabnya ada di Vercel → Logs (cari `[catalog]` atau `[api]`).
+
+## Menyambungkan app Android
+
+```powershell
+cd mobile
+flutter build apk --release --dart-define=API_BASE_URL=https://NAMA-PROJECT.vercel.app/api/v1
+```
+
+Jangan sertakan `DEMO_MODE`, agar app mengambil data dari server. APK ini masih memakai signing bawaan scaffold: bisa dipasang untuk uji coba, belum untuk Play Store.

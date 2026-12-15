@@ -1,0 +1,584 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_en.dart';
+import 'app_localizations_id.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations? of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations);
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('id'),
+  ];
+
+  /// No description provided for @home.
+  ///
+  /// In id, this message translates to:
+  /// **'Beranda'**
+  String get home;
+
+  /// No description provided for @explore.
+  ///
+  /// In id, this message translates to:
+  /// **'Jelajah'**
+  String get explore;
+
+  /// No description provided for @scan.
+  ///
+  /// In id, this message translates to:
+  /// **'Pindai'**
+  String get scan;
+
+  /// No description provided for @saved.
+  ///
+  /// In id, this message translates to:
+  /// **'Tersimpan'**
+  String get saved;
+
+  /// No description provided for @profile.
+  ///
+  /// In id, this message translates to:
+  /// **'Profil'**
+  String get profile;
+
+  /// No description provided for @settings.
+  ///
+  /// In id, this message translates to:
+  /// **'Pengaturan & bantuan'**
+  String get settings;
+
+  /// No description provided for @demo.
+  ///
+  /// In id, this message translates to:
+  /// **'SIMULASI · BUKAN KATALOG RESMI'**
+  String get demo;
+
+  /// No description provided for @offline.
+  ///
+  /// In id, this message translates to:
+  /// **'Mode offline · menampilkan katalog tersimpan'**
+  String get offline;
+
+  /// No description provided for @retry.
+  ///
+  /// In id, this message translates to:
+  /// **'Coba lagi'**
+  String get retry;
+
+  /// No description provided for @loadError.
+  ///
+  /// In id, this message translates to:
+  /// **'Katalog belum tersedia. Periksa koneksi dan konfigurasi layanan, lalu coba lagi.'**
+  String get loadError;
+
+  /// No description provided for @welcome.
+  ///
+  /// In id, this message translates to:
+  /// **'Ruang untuk rasa ingin tahu'**
+  String get welcome;
+
+  /// No description provided for @curatorChoice.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilihan kurator'**
+  String get curatorChoice;
+
+  /// No description provided for @seeAll.
+  ///
+  /// In id, this message translates to:
+  /// **'Lihat semua'**
+  String get seeAll;
+
+  /// No description provided for @scanCollection.
+  ///
+  /// In id, this message translates to:
+  /// **'Pindai koleksi'**
+  String get scanCollection;
+
+  /// No description provided for @howTo.
+  ///
+  /// In id, this message translates to:
+  /// **'Cara menjelajah'**
+  String get howTo;
+
+  /// No description provided for @stepScan.
+  ///
+  /// In id, this message translates to:
+  /// **'Temukan kodenya'**
+  String get stepScan;
+
+  /// No description provided for @stepScanBody.
+  ///
+  /// In id, this message translates to:
+  /// **'Pindai QR atau barcode di dekat koleksi.'**
+  String get stepScanBody;
+
+  /// No description provided for @stepExplore.
+  ///
+  /// In id, this message translates to:
+  /// **'Amati lebih dekat'**
+  String get stepExplore;
+
+  /// No description provided for @stepExploreBody.
+  ///
+  /// In id, this message translates to:
+  /// **'Kenali bentuk dan cerita koleksi melalui detail, AR, dan 3D saat aset tersedia.'**
+  String get stepExploreBody;
+
+  /// No description provided for @stepListen.
+  ///
+  /// In id, this message translates to:
+  /// **'Dengarkan ceritanya'**
+  String get stepListen;
+
+  /// No description provided for @stepListenBody.
+  ///
+  /// In id, this message translates to:
+  /// **'Nikmati narasi dan baca transkrip dengan ritmemu sendiri.'**
+  String get stepListenBody;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Cari nama, kategori, atau asal'**
+  String get searchHint;
+
+  /// No description provided for @all.
+  ///
+  /// In id, this message translates to:
+  /// **'Semua'**
+  String get all;
+
+  /// No description provided for @noResults.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada koleksi yang cocok. Coba kata kunci atau kategori lain.'**
+  String get noResults;
+
+  /// No description provided for @collection.
+  ///
+  /// In id, this message translates to:
+  /// **'Koleksi'**
+  String get collection;
+
+  /// No description provided for @story.
+  ///
+  /// In id, this message translates to:
+  /// **'Cerita & asal-usul'**
+  String get story;
+
+  /// No description provided for @sources.
+  ///
+  /// In id, this message translates to:
+  /// **'Sumber & atribusi'**
+  String get sources;
+
+  /// No description provided for @transcript.
+  ///
+  /// In id, this message translates to:
+  /// **'Baca transkrip'**
+  String get transcript;
+
+  /// No description provided for @exploreAr.
+  ///
+  /// In id, this message translates to:
+  /// **'Jelajahi AR'**
+  String get exploreAr;
+
+  /// No description provided for @view3d.
+  ///
+  /// In id, this message translates to:
+  /// **'Lihat 3D'**
+  String get view3d;
+
+  /// No description provided for @playAudio.
+  ///
+  /// In id, this message translates to:
+  /// **'Putar audio'**
+  String get playAudio;
+
+  /// No description provided for @assetsPending.
+  ///
+  /// In id, this message translates to:
+  /// **'Model 3D, AR, dan narasi belum tersedia pada fondasi ini. Aset resmi dan integrasi perangkat akan dikerjakan pada tahap berikutnya.'**
+  String get assetsPending;
+
+  /// No description provided for @save.
+  ///
+  /// In id, this message translates to:
+  /// **'Simpan favorit'**
+  String get save;
+
+  /// No description provided for @unsave.
+  ///
+  /// In id, this message translates to:
+  /// **'Hapus favorit'**
+  String get unsave;
+
+  /// No description provided for @favorites.
+  ///
+  /// In id, this message translates to:
+  /// **'Favorit'**
+  String get favorites;
+
+  /// No description provided for @history.
+  ///
+  /// In id, this message translates to:
+  /// **'Riwayat'**
+  String get history;
+
+  /// No description provided for @emptyFavorites.
+  ///
+  /// In id, this message translates to:
+  /// **'Ruang untuk koleksi pilihanmu'**
+  String get emptyFavorites;
+
+  /// No description provided for @emptyFavoritesBody.
+  ///
+  /// In id, this message translates to:
+  /// **'Ketuk ikon simpan pada detail koleksi. Favorit tersimpan di perangkat tanpa akun.'**
+  String get emptyFavoritesBody;
+
+  /// No description provided for @emptyHistory.
+  ///
+  /// In id, this message translates to:
+  /// **'Perjalananmu dimulai di sini'**
+  String get emptyHistory;
+
+  /// No description provided for @emptyHistoryBody.
+  ///
+  /// In id, this message translates to:
+  /// **'Koleksi yang berhasil kamu pindai akan muncul di sini.'**
+  String get emptyHistoryBody;
+
+  /// No description provided for @localOnly.
+  ///
+  /// In id, this message translates to:
+  /// **'Tersimpan di perangkat ini'**
+  String get localOnly;
+
+  /// No description provided for @remove.
+  ///
+  /// In id, this message translates to:
+  /// **'Hapus'**
+  String get remove;
+
+  /// No description provided for @guest.
+  ///
+  /// In id, this message translates to:
+  /// **'Pengunjung tamu'**
+  String get guest;
+
+  /// No description provided for @guestBody.
+  ///
+  /// In id, this message translates to:
+  /// **'Jelajahi koleksi dan simpan favorit tanpa akun. Fitur akun dan sinkronisasi akan tersedia pada tahap implementasi berikutnya.'**
+  String get guestBody;
+
+  /// No description provided for @about.
+  ///
+  /// In id, this message translates to:
+  /// **'Tentang aplikasi'**
+  String get about;
+
+  /// No description provided for @privacy.
+  ///
+  /// In id, this message translates to:
+  /// **'Privasi'**
+  String get privacy;
+
+  /// No description provided for @privacyBody.
+  ///
+  /// In id, this message translates to:
+  /// **'Pemindaian kamera diproses di perangkat. Fondasi ini menyimpan favorit, riwayat, dan katalog secara lokal; tidak membuat akun atau mengirim data pribadi. Media resmi belum disertakan.'**
+  String get privacyBody;
+
+  /// No description provided for @clearCache.
+  ///
+  /// In id, this message translates to:
+  /// **'Hapus cache katalog'**
+  String get clearCache;
+
+  /// No description provided for @cacheCleared.
+  ///
+  /// In id, this message translates to:
+  /// **'Cache katalog dihapus. Favorit dan riwayat tetap tersimpan.'**
+  String get cacheCleared;
+
+  /// No description provided for @scanTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Temukan cerita di balik koleksi'**
+  String get scanTitle;
+
+  /// No description provided for @scanHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Arahkan kamera ke QR atau barcode koleksi'**
+  String get scanHint;
+
+  /// No description provided for @manual.
+  ///
+  /// In id, this message translates to:
+  /// **'Masukkan kode manual'**
+  String get manual;
+
+  /// No description provided for @codeHint.
+  ///
+  /// In id, this message translates to:
+  /// **'MUSEUM-001'**
+  String get codeHint;
+
+  /// No description provided for @openCollection.
+  ///
+  /// In id, this message translates to:
+  /// **'Buka koleksi'**
+  String get openCollection;
+
+  /// No description provided for @invalidCode.
+  ///
+  /// In id, this message translates to:
+  /// **'Gunakan kode berformat MUSEUM-001.'**
+  String get invalidCode;
+
+  /// No description provided for @unknownCode.
+  ///
+  /// In id, this message translates to:
+  /// **'Koleksi tidak ditemukan. Periksa kode atau pindai ulang.'**
+  String get unknownCode;
+
+  /// No description provided for @scanError.
+  ///
+  /// In id, this message translates to:
+  /// **'Koleksi belum tersedia. Sambungkan internet lalu coba lagi.'**
+  String get scanError;
+
+  /// No description provided for @cameraError.
+  ///
+  /// In id, this message translates to:
+  /// **'Kamera tidak tersedia atau izin ditolak. Kamu tetap dapat memasukkan kode secara manual.'**
+  String get cameraError;
+
+  /// No description provided for @flash.
+  ///
+  /// In id, this message translates to:
+  /// **'Nyalakan atau matikan flash'**
+  String get flash;
+
+  /// No description provided for @rescan.
+  ///
+  /// In id, this message translates to:
+  /// **'Pindai ulang'**
+  String get rescan;
+
+  /// No description provided for @skip.
+  ///
+  /// In id, this message translates to:
+  /// **'Lewati'**
+  String get skip;
+
+  /// No description provided for @next.
+  ///
+  /// In id, this message translates to:
+  /// **'Lanjut'**
+  String get next;
+
+  /// No description provided for @start.
+  ///
+  /// In id, this message translates to:
+  /// **'Mulai menjelajah'**
+  String get start;
+
+  /// No description provided for @onboardingTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Dekat dengan cerita leluhur'**
+  String get onboardingTitle;
+
+  /// No description provided for @onboardingBody.
+  ///
+  /// In id, this message translates to:
+  /// **'Temukan jejak budaya lewat koleksi yang bisa kamu jelajahi tanpa membuat akun.'**
+  String get onboardingBody;
+
+  /// No description provided for @onboardingTitleTwo.
+  ///
+  /// In id, this message translates to:
+  /// **'Satu kode, banyak cerita'**
+  String get onboardingTitleTwo;
+
+  /// No description provided for @onboardingBodyTwo.
+  ///
+  /// In id, this message translates to:
+  /// **'Pindai koleksi, amati detailnya, lalu nikmati model dan narasi saat tersedia. Perhatikan lingkungan sekitar saat menggunakan AR.'**
+  String get onboardingBodyTwo;
+
+  /// No description provided for @unavailable.
+  ///
+  /// In id, this message translates to:
+  /// **'Koleksi tidak tersedia'**
+  String get unavailable;
+
+  /// No description provided for @saveError.
+  ///
+  /// In id, this message translates to:
+  /// **'Data belum berhasil disimpan. Coba lagi.'**
+  String get saveError;
+
+  /// No description provided for @artPlaceholder.
+  ///
+  /// In id, this message translates to:
+  /// **'Ilustrasi pengganti; foto koleksi belum tersedia'**
+  String get artPlaceholder;
+
+  /// No description provided for @heroEyebrow.
+  ///
+  /// In id, this message translates to:
+  /// **'JELAJAH WARISAN BANJAR'**
+  String get heroEyebrow;
+
+  /// No description provided for @conceptArt.
+  ///
+  /// In id, this message translates to:
+  /// **'Ilustrasi konsep'**
+  String get conceptArt;
+
+  /// No description provided for @mediaSoon.
+  ///
+  /// In id, this message translates to:
+  /// **'AR, 3D, dan audio segera hadir'**
+  String get mediaSoon;
+
+  /// No description provided for @licenses.
+  ///
+  /// In id, this message translates to:
+  /// **'Lisensi'**
+  String get licenses;
+
+  /// No description provided for @codeLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Kode koleksi'**
+  String get codeLabel;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['en', 'id'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'en':
+      return AppLocalizationsEn();
+    case 'id':
+      return AppLocalizationsId();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

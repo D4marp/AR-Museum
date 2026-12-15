@@ -1,0 +1,96 @@
+begin;
+create table public.profiles (
+  id uuid primary key references auth.users(id) on delete cascade,
+  display_name text not null default '' check (char_length(display_name) <= 80),
+  created_at timestamptz not null default now(), updated_at timestamptz not null default now()
+);
+create table public.categories (
+  id uuid primary key default gen_random_uuid(), slug text not null unique,
+  name text not null, sort_order integer not null default 0
+);
+create table public.collections (
+  id uuid primary key default gen_random_uuid(),
+  code text not null unique check (code ~ '^MUSEUM-[0-9]{3}$'),
+  slug text not null unique, name text not null, summary text not null default '',
+  history text not null default '', origin text not null default '', community text, period text,
+  category_id uuid not null references public.categories(id),
+  thumbnail_path text, glb_path text, usdz_path text, audio_path text,
+  audio_duration_sec integer not null default 0 check (audio_duration_sec >= 0),
+  audio_transcript text not null default '', source_note text not null default '',
+  attribution text not null default '', asset_version integer not null default 1 check (asset_version > 0),
+  model_scale double precision not null default 1 check (model_scale > 0 and model_scale < 1000),
+  is_featured boolean not null default false, is_active boolean not null default false,
+  sort_order integer not null default 0, created_at timestamptz not null default now(), updated_at timestamptz not null default now(),
+  constraint published_assets_required check (not is_active or (
+    nullif(trim(thumbnail_path),'') is not null and nullif(trim(glb_path),'') is not null and
+    nullif(trim(usdz_path),'') is not null and nullif(trim(audio_path),'') is not null and
+    nullif(trim(audio_transcript),'') is not null and nullif(trim(source_note),'') is not null and
+    nullif(trim(attribution),'') is not null and audio_duration_sec > 0
+  ))
+);
+create index collections_active_order on public.collections (sort_order, id) where is_active;
+create table public.favorites (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  collection_id uuid not null references public.collections(id) on delete cascade,
+  created_at timestamptz not null default now(), primary key (user_id,collection_id)
+);
+create table public.visit_histories (
+  id uuid primary key, user_id uuid not null references auth.users(id) on delete cascade,
+  collection_id uuid not null references public.collections(id) on delete cascade,
+  visited_at timestamptz not null, created_at timestamptz not null default now()
+);
+create index visit_histories_user_time on public.visit_histories(user_id,visited_at desc,id desc);
+create table public.museum_settings (
+  id integer primary key default 1 check (id = 1), museum_name text not null,
+  app_display_name text not null default 'Museum AR', tagline text not null default '',
+  about text not null default '', region text not null default '', theme_key text not null default 'banjar',
+  logo_path text, hero_image_path text, ornament_path text,
+  hero_title text not null default 'Warisan yang hidup', hero_subtitle text not null default '',
+  theme_config jsonb not null default '{}'::jsonb check (jsonb_typeof(theme_config) = 'object'),
+  default_locale text not null default 'id' check (default_locale in ('id','en')),
+  updated_at timestamptz not null default now()
+);
+create function public.touch_updated_at() returns trigger language plpgsql set search_path = '' as $$
+begin new.updated_at = now(); return new; end; $$;
+create trigger profiles_updated before update on public.profiles for each row execute function public.touch_updated_at();
+create trigger collections_updated before update on public.collections for each row execute function public.touch_updated_at();
+create trigger settings_updated before update on public.museum_settings for each row execute function public.touch_updated_at();
+
+create function public.create_profile() returns trigger language plpgsql security definer set search_path = '' as $$
+begin
+  insert into public.profiles (id,display_name) values (new.id,left(coalesce(new.raw_user_meta_data->>'display_name',''),80));
+  return new;
+end; $$;
+revoke all on function public.create_profile() from public;
+create trigger on_auth_user_created after insert on auth.users for each row execute function public.create_profile();
+
+alter table public.profiles enable row level security;
+alter table public.categories enable row level security;
+alter table public.collections enable row level security;
+alter table public.favorites enable row level security;
+alter table public.visit_histories enable row level security;
+alter table public.museum_settings enable row level security;
+
+-- Explicit grants: visitors cannot modify catalogue or storage, even with a valid account.
+revoke all on public.profiles, public.categories, public.collections, public.favorites, public.visit_histories, public.museum_settings from anon, authenticated;
+grant select on public.categories, public.collections, public.museum_settings to anon, authenticated;
+grant select on public.profiles to authenticated;
+grant update (display_name) on public.profiles to authenticated;
+grant select, insert, delete on public.favorites, public.visit_histories to authenticated;
+
+create policy public_categories on public.categories for select to anon,authenticated using (true);
+create policy public_settings on public.museum_settings for select to anon,authenticated using (true);
+create policy active_collections on public.collections for select to anon,authenticated using (is_active);
+create policy own_profile_read on public.profiles for select to authenticated using ((select auth.uid()) = id);
+create policy own_profile_edit on public.profiles for update to authenticated using ((select auth.uid()) = id) with check ((select auth.uid()) = id);
+create policy own_favorites_read on public.favorites for select to authenticated using ((select auth.uid()) = user_id);
+create policy own_favorites_add on public.favorites for insert to authenticated with check (
+  (select auth.uid()) = user_id and exists (select 1 from public.collections c where c.id = collection_id and c.is_active)
+);
+create policy own_favorites_delete on public.favorites for delete to authenticated using ((select auth.uid()) = user_id);
+create policy own_history_read on public.visit_histories for select to authenticated using ((select auth.uid()) = user_id);
+create policy own_history_add on public.visit_histories for insert to authenticated with check (
+  (select auth.uid()) = user_id and exists (select 1 from public.collections c where c.id = collection_id and c.is_active)
+);
+create policy own_history_delete on public.visit_histories for delete to authenticated using ((select auth.uid()) = user_id);
+commit;
