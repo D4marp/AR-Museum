@@ -1,6 +1,9 @@
 # Deploy backend ke Vercel
 
-Semua perintah dijalankan dari folder `backend`. Di PowerShell yang memblokir `npm.ps1`, pakai `npm.cmd` / `npx.cmd`.
+## Keadaan saat ini
+
+- Production: https://ar-museum-zeta.vercel.app (mode demo).
+- Project Vercel `ar-museum` tersambung ke GitHub `D4marp/AR-Museum`, **Root Directory = `backend`**. Setiap push ke `main` otomatis di-deploy; hanya folder backend yang di-build.
 
 ## Yang sudah disiapkan
 
@@ -15,16 +18,17 @@ Semua perintah dijalankan dari folder `backend`. Di PowerShell yang memblokir `n
 
 Cocok untuk memperlihatkan app ke klien. Data yang tampil adalah 10 koleksi contoh.
 
+Push ke `main`, atau atur variabel dari **root repo** (bukan dari `backend`):
+
 ```powershell
+npx vercel env ls production
 cd backend
-npx vercel login                        # login akun Vercel Anda
-npx vercel link                         # buat project baru, direktori "./"
-npx vercel env add DEMO_MODE production # isi: true
-npx vercel --prod
-npm run verify:deploy -- https://NAMA-PROJECT.vercel.app
+npm run verify:deploy -- https://ar-museum-zeta.vercel.app
 ```
 
-Gunakan **domain production** yang ditampilkan Vercel. URL per-deployment biasanya dikunci Deployment Protection sehingga app mobile tidak bisa mengaksesnya.
+Untuk project Vercel baru: import repo GitHub, set Root Directory `backend`, tambahkan `DEMO_MODE=true`, lalu deploy.
+
+Gunakan **domain production**. URL per-deployment biasanya dikunci Deployment Protection sehingga app mobile tidak bisa mengaksesnya.
 
 ## B. Deploy dengan Supabase (data asli)
 
@@ -40,7 +44,7 @@ Gunakan **domain production** yang ditampilkan Vercel. URL per-deployment biasan
 
 `SUPABASE_SECRET_KEY` tidak dipakai backend ini, jadi jangan diisi.
 
-4. Deploy ulang (`npx vercel --prod`). Perubahan variabel baru berlaku setelah deploy ulang.
+4. Deploy ulang (Vercel Dashboard → Deployments → Redeploy, atau push ke `main`). Perubahan variabel baru berlaku setelah deploy ulang.
 
 **Katalog akan kosong pada awalnya.** Seed memasukkan 10 koleksi sebagai draft. Koleksi baru muncul setelah thumbnail, GLB, USDZ, audio, durasi, transkrip, sumber, dan atribusinya lengkap, lalu `is_active` diubah menjadi `true`. Lihat [CONTENT.md](CONTENT.md).
 
@@ -56,7 +60,7 @@ Bucket saat ini membatasi file maksimal 20 MB, jadi model 3D ratusan MB harus di
 
 ```powershell
 cd mobile
-flutter build apk --release --dart-define=API_BASE_URL=https://NAMA-PROJECT.vercel.app/api/v1
+flutter build apk --release --dart-define=API_BASE_URL=https://ar-museum-zeta.vercel.app/api/v1
 ```
 
 Jangan sertakan `DEMO_MODE`, agar app mengambil data dari server. APK ini masih memakai signing bawaan scaffold: bisa dipasang untuk uji coba, belum untuk Play Store.

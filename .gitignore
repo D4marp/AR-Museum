@@ -13,3 +13,4 @@ tmp/
 key.properties
 *.p12
 *.mobileprovision
+.vercel/
