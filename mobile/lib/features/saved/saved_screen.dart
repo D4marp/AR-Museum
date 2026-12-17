@@ -39,7 +39,7 @@ class SavedScreen extends ConsumerWidget {
             ),
             TabBar(
               tabs: [
-                Tab(text: s.favorites),
+                Tab(text: s.savedTab),
                 Tab(text: s.history),
               ],
             ),

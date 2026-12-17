@@ -308,6 +308,12 @@ abstract class AppLocalizations {
   /// **'Favorit'**
   String get favorites;
 
+  /// No description provided for @savedTab.
+  ///
+  /// In id, this message translates to:
+  /// **'Koleksi'**
+  String get savedTab;
+
   /// No description provided for @history.
   ///
   /// In id, this message translates to:
