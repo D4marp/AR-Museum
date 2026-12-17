@@ -53,7 +53,7 @@ tap('Simpan favorit'); see('Hapus favorit'); run('swipe', 'up'); tap('Baca trans
 back(); see('Miniatur Jukung'); wait(1500);
 if (keyboardOpen()) throw new Error('Keyboard terbuka lagi setelah kembali dari detail');
 ok('Keyboard tidak muncul lagi setelah kembali dari detail');
-tap('Tersimpan'); see('Tersimpan di perangkat ini'); see('Miniatur Jukung'); shot('11-favorit'); ok('Favorit muncul di Tersimpan');
+tap('Favorit'); see('Tersimpan di perangkat ini'); see('Miniatur Jukung'); shot('11-favorit'); ok('Favorit muncul di Tersimpan');
 tap('Riwayat'); see('Perjalananmu dimulai di sini'); shot('12-riwayat-kosong'); ok('Riwayat kosong sebelum memindai');
 
 } else {
@@ -76,7 +76,7 @@ const submit = code => {
 submit('salah'); see('Gunakan kode berformat'); shot('14-kode-salah'); ok('Format kode salah ditolak');
 submit('MUSEUM-999'); see('Koleksi tidak ditemukan'); shot('15-kode-tidak-dikenal'); ok('Kode tidak dikenal ditolak');
 submit('museum-001'); see('Kain Sasirangan'); see('Simpan favorit'); ok('Kode manual membuka detail');
-back(); tap('Tersimpan'); tap('Riwayat'); see('Kain Sasirangan'); shot('16-riwayat'); ok('Pemindaian tercatat di riwayat');
+back(); tap('Favorit'); tap('Riwayat'); see('Kain Sasirangan'); shot('16-riwayat'); ok('Pemindaian tercatat di riwayat');
 
 tap('Profil'); see('Pengunjung tamu'); shot('17-profil');
 tap('Pengaturan'); see('Privasi'); shot('18-pengaturan');
@@ -86,7 +86,7 @@ wait(5000); tap('Lisensi'); see('Powered by Flutter');
 for (let i = 0; i < 40 && !nodes().some(n => n.label.includes('PlusJakartaSans')); i++) shell('input swipe 540 1900 540 600 1500');
 see('PlusJakartaSans'); ok('Halaman lisensi font dapat dibuka');
 
-shell(`am force-stop ${app}`); launch(); see('Warisan yang hidup', 90000); tap('Tersimpan'); see('Miniatur Jukung'); tap('Riwayat'); see('Kain Sasirangan'); ok('Favorit dan riwayat bertahan setelah app ditutup');
+shell(`am force-stop ${app}`); launch(); see('Warisan yang hidup', 90000); tap('Favorit'); see('Miniatur Jukung'); tap('Riwayat'); see('Kain Sasirangan'); ok('Favorit dan riwayat bertahan setelah app ditutup');
 
 shell(`pm grant ${app} android.permission.CAMERA`);
 let decoded = false;

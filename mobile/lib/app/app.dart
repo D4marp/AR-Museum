@@ -131,7 +131,7 @@ class MuseumShell extends StatelessWidget {
           ),
           NavigationDestination(
             icon: const Icon(Icons.bookmark_border),
-            label: s.saved,
+            label: s.favorites,
           ),
           NavigationDestination(
             icon: const Icon(Icons.person_outline),

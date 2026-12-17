@@ -58,7 +58,7 @@ void main() {
           'Beranda',
           'Jelajah',
           'Pindai',
-          'Tersimpan',
+          'Favorit',
           'Profil',
         ].indexOf(label);
         await until(
