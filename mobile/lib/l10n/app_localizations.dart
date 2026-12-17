@@ -119,7 +119,7 @@ abstract class AppLocalizations {
   /// No description provided for @saved.
   ///
   /// In id, this message translates to:
-  /// **'Favorit'**
+  /// **'Koleksi'**
   String get saved;
 
   /// No description provided for @profile.
