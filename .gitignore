@@ -6,6 +6,7 @@ node_modules/
 coverage/
 *.tsbuildinfo
 tmp/
+mobile/config/*.local.json
 *.log
 .DS_Store
 *.jks

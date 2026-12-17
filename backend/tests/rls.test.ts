@@ -1,10 +1,11 @@
 import { readFile } from 'node:fs/promises';
 import { PGlite } from '@electric-sql/pglite';
+import { pgcrypto } from '@electric-sql/pglite/contrib/pgcrypto';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 
 // Real PostgreSQL semantics in-process; auth/storage scaffolding stands in for Supabase.
 // Supabase deployment and storage delivery still require environment integration tests.
-const db = new PGlite();
+const db = new PGlite({ extensions: { pgcrypto } });
 const userA = '30000000-0000-4000-8000-000000000001';
 const userB = '30000000-0000-4000-8000-000000000002';
 const active = '10000000-0000-4000-8000-000000000001';
@@ -17,7 +18,18 @@ beforeAll(async () => {
     create role anon nologin;
     create role authenticated nologin;
     create schema auth;
-    create table auth.users (id uuid primary key, raw_user_meta_data jsonb default '{}'::jsonb);
+    create schema extensions;
+    -- Only the columns Supabase Auth requires and the demo-user migration fills.
+    create table auth.users (
+      id uuid primary key, instance_id uuid, aud text, role text, email text unique, encrypted_password text,
+      email_confirmed_at timestamptz, raw_app_meta_data jsonb default '{}'::jsonb, raw_user_meta_data jsonb default '{}'::jsonb,
+      created_at timestamptz, updated_at timestamptz, confirmation_token text, recovery_token text,
+      email_change_token_new text, email_change text
+    );
+    create table auth.identities (
+      id uuid primary key, user_id uuid not null references auth.users(id) on delete cascade, provider_id text not null,
+      identity_data jsonb not null, provider text not null, last_sign_in_at timestamptz, created_at timestamptz, updated_at timestamptz
+    );
     create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid $$;
     grant usage on schema auth, public to anon, authenticated;
     grant execute on function auth.uid() to anon, authenticated;
@@ -27,11 +39,27 @@ beforeAll(async () => {
   await db.exec(await readFile(new URL('../../supabase/migrations/202612130001_foundation.sql', import.meta.url), 'utf8'));
   await db.exec(await readFile(new URL('../../supabase/migrations/202612130002_storage.sql', import.meta.url), 'utf8'));
   await db.exec(await readFile(new URL('../../supabase/migrations/202612150001_demo_records.sql', import.meta.url), 'utf8'));
+  await db.exec(await readFile(new URL('../../supabase/migrations/202612150002_demo_user.sql', import.meta.url), 'utf8'));
   await db.exec(await readFile(new URL('../../supabase/seed.sql', import.meta.url), 'utf8'));
   await db.exec(`insert into auth.users(id,raw_user_meta_data) values ('${userA}','{"display_name":"A"}'),('${userB}','{"display_name":"B"}');`);
 }, 30000);
 afterEach(async () => { await db.exec('reset role; reset request.jwt.claim.sub;'); });
 afterAll(async () => db.close());
+describe('demo account', () => {
+  it('creates one confirmed email login with a profile, no data, and is safe to run twice', async () => {
+    const sql = await readFile(new URL('../../supabase/migrations/202612150002_demo_user.sql', import.meta.url), 'utf8');
+    await db.exec(sql);
+    const users = (await db.query<{ id: string; ok: boolean; confirmed: boolean }>(
+      "select id, encrypted_password = extensions.crypt('Demo-Museum-2026', encrypted_password) as ok, email_confirmed_at is not null as confirmed from auth.users where email = 'demo@museum-ar.test'",
+    )).rows;
+    expect(users).toHaveLength(1);
+    expect(users[0]).toMatchObject({ ok: true, confirmed: true });
+    expect((await db.query("select display_name from public.profiles where id = $1", [users[0].id])).rows).toEqual([{ display_name: 'Pengunjung Demo' }]);
+    expect((await db.query("select 1 from auth.identities where user_id = $1 and provider = 'email'", [users[0].id])).rows).toHaveLength(1);
+    expect((await db.query('select 1 from public.favorites where user_id = $1', [users[0].id])).rows).toHaveLength(0);
+    expect((await db.query('select 1 from public.visit_histories where user_id = $1', [users[0].id])).rows).toHaveLength(0);
+  });
+});
 describe('catalogue and private-data RLS', () => {
   it('publishes the ten demo records, while real records still need every asset', async () => {
     expect((await db.query('select id from public.collections where is_demo and is_active')).rows).toHaveLength(10);

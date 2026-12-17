@@ -1,8 +1,8 @@
 -- Demo records may be published without media; real records still need every asset.
--- Run once on a project that already has the foundation + storage migrations.
+-- Safe to re-run. For a project that already has the foundation + storage migrations.
 begin;
-alter table public.collections add column is_demo boolean not null default false;
-alter table public.collections drop constraint published_assets_required;
+alter table public.collections add column if not exists is_demo boolean not null default false;
+alter table public.collections drop constraint if exists published_assets_required;
 alter table public.collections add constraint published_assets_required check (is_demo or not is_active or (
   nullif(trim(thumbnail_path),'') is not null and nullif(trim(glb_path),'') is not null and
   nullif(trim(usdz_path),'') is not null and nullif(trim(audio_path),'') is not null and

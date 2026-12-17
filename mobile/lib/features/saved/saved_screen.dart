@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/auth.dart';
 import '../../core/providers.dart';
 import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/catalog_widgets.dart';
@@ -28,7 +29,11 @@ class SavedScreen extends ConsumerWidget {
                     style: Theme.of(context).textTheme.headlineMedium,
                   ),
                   const SizedBox(height: 8),
-                  Text(s.localOnly),
+                  Text(
+                    ref.watch(authProvider) == null
+                        ? s.localOnly
+                        : s.syncedToAccount,
+                  ),
                 ],
               ),
             ),

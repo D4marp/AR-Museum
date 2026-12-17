@@ -147,7 +147,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get guestBody =>
-      'Jelajahi koleksi dan simpan favorit tanpa akun. Fitur akun dan sinkronisasi akan tersedia pada tahap implementasi berikutnya.';
+      'Jelajahi koleksi dan simpan favorit tanpa akun. Masuk agar favorit dan riwayat tersimpan di akunmu.';
 
   @override
   String get about => 'Tentang aplikasi';
@@ -157,7 +157,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get privacyBody =>
-      'Pemindaian kamera diproses di perangkat. Fondasi ini menyimpan favorit, riwayat, dan katalog secara lokal; tidak membuat akun atau mengirim data pribadi. Media resmi belum disertakan.';
+      'Pemindaian kamera diproses di perangkat. Tanpa akun, favorit, riwayat, dan katalog hanya tersimpan di perangkat ini. Jika kamu masuk, favorit dan riwayat disimpan di akunmu (email dan nama tampilan). Media resmi belum disertakan.';
 
   @override
   String get clearCache => 'Hapus cache katalog';
@@ -249,4 +249,80 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get codeLabel => 'Kode koleksi';
+
+  @override
+  String get signIn => 'Masuk';
+
+  @override
+  String get signUp => 'Daftar';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get password => 'Kata sandi';
+
+  @override
+  String get displayName => 'Nama tampilan';
+
+  @override
+  String get haveAccount => 'Sudah punya akun? Masuk';
+
+  @override
+  String get noAccount => 'Belum punya akun? Daftar';
+
+  @override
+  String get useDemo => 'Isi akun demo';
+
+  @override
+  String get demoHint =>
+      'Akun demo: demo@museum-ar.test · kata sandi Demo-Museum-2026';
+
+  @override
+  String get signOut => 'Keluar';
+
+  @override
+  String get signedInAs => 'Masuk sebagai';
+
+  @override
+  String get accountSynced =>
+      'Favorit dan riwayat tersimpan di akunmu dan ikut ke perangkat lain.';
+
+  @override
+  String get syncedToAccount => 'Tersinkron ke akunmu';
+
+  @override
+  String get authBadCredentials => 'Email atau kata sandi salah.';
+
+  @override
+  String get authEmailTaken => 'Email ini sudah terdaftar. Silakan masuk.';
+
+  @override
+  String get authWeakPassword =>
+      'Kata sandi terlalu lemah. Gunakan minimal 8 karakter.';
+
+  @override
+  String get authNeedsConfirmation =>
+      'Akun dibuat. Buka email konfirmasi, lalu masuk.';
+
+  @override
+  String get authOffline => 'Tidak ada koneksi ke server. Coba lagi.';
+
+  @override
+  String get authUnknown => 'Belum berhasil. Coba lagi sebentar lagi.';
+
+  @override
+  String get authUnavailable => 'Fitur akun belum tersedia pada versi ini.';
+
+  @override
+  String get fieldRequired => 'Wajib diisi';
+
+  @override
+  String get fieldEmail => 'Format email belum benar';
+
+  @override
+  String get fieldPassword => 'Minimal 8 karakter';
+
+  @override
+  String get showPassword => 'Tampilkan kata sandi';
 }

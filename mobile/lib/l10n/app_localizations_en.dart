@@ -147,7 +147,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guestBody =>
-      'Jelajahi koleksi dan simpan favorit tanpa akun. Fitur akun dan sinkronisasi akan tersedia pada tahap implementasi berikutnya.';
+      'Explore the collection and save favorites without an account. Sign in to keep favorites and history on your account.';
 
   @override
   String get about => 'Tentang aplikasi';
@@ -157,7 +157,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyBody =>
-      'Pemindaian kamera diproses di perangkat. Fondasi ini menyimpan favorit, riwayat, dan katalog secara lokal; tidak membuat akun atau mengirim data pribadi. Media resmi belum disertakan.';
+      'Camera scanning is processed on the device. Without an account, favorites, history and the catalogue stay on this device. If you sign in, favorites and history are stored on your account (email and display name). Official media is not included yet.';
 
   @override
   String get clearCache => 'Hapus cache katalog';
@@ -249,4 +249,81 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get codeLabel => 'Collection code';
+
+  @override
+  String get signIn => 'Sign in';
+
+  @override
+  String get signUp => 'Sign up';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get password => 'Password';
+
+  @override
+  String get displayName => 'Display name';
+
+  @override
+  String get haveAccount => 'Have an account? Sign in';
+
+  @override
+  String get noAccount => 'No account yet? Sign up';
+
+  @override
+  String get useDemo => 'Fill demo account';
+
+  @override
+  String get demoHint =>
+      'Demo account: demo@museum-ar.test · password Demo-Museum-2026';
+
+  @override
+  String get signOut => 'Sign out';
+
+  @override
+  String get signedInAs => 'Signed in as';
+
+  @override
+  String get accountSynced =>
+      'Favorites and history are saved to your account and follow you to other devices.';
+
+  @override
+  String get syncedToAccount => 'Synced to your account';
+
+  @override
+  String get authBadCredentials => 'Wrong email or password.';
+
+  @override
+  String get authEmailTaken =>
+      'This email is already registered. Please sign in.';
+
+  @override
+  String get authWeakPassword =>
+      'Password is too weak. Use at least 8 characters.';
+
+  @override
+  String get authNeedsConfirmation =>
+      'Account created. Open the confirmation email, then sign in.';
+
+  @override
+  String get authOffline => 'Cannot reach the server. Try again.';
+
+  @override
+  String get authUnknown => 'That did not work. Please try again shortly.';
+
+  @override
+  String get authUnavailable => 'Accounts are not available in this version.';
+
+  @override
+  String get fieldRequired => 'Required';
+
+  @override
+  String get fieldEmail => 'Email format looks wrong';
+
+  @override
+  String get fieldPassword => 'At least 8 characters';
+
+  @override
+  String get showPassword => 'Show password';
 }

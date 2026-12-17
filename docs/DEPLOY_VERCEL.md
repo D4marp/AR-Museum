@@ -33,7 +33,7 @@ Gunakan **domain production**. URL per-deployment biasanya dikunci Deployment Pr
 ## B. Deploy dengan Supabase (data asli)
 
 1. Buat project Supabase. Region-nya harus berdekatan dengan region Vercel (project saat ini `eu-west-1`, Irlandia, dipasangkan dengan `dub1`).
-2. Di SQL Editor tempel isi `supabase/setup_sql_editor.sql` (semua migration dan seed). Project yang sudah memakai skema lama cukup menjalankan `supabase/migrations/202612150001_demo_records.sql`.
+2. Di SQL Editor tempel isi `supabase/setup_sql_editor.sql` (semua migration dan seed). Project yang sudah memakai skema lama memakai `supabase/update_sql_editor.sql` untuk pembaruan demo, akun demo, dan pembatasan helper internal. Pada project `fmweltsnkptidqntpcan`, pembaruan ini sudah diterapkan lewat MCP pada 15 Desember 2026; lihat [hasil verifikasi](SUPABASE_LIVE_VALIDATION.md).
 3. Tambahkan variabel di Vercel:
 
 | Nama | Nilai |
@@ -64,3 +64,14 @@ flutter build apk --release --dart-define=API_BASE_URL=https://ar-museum-zeta.ve
 ```
 
 Jangan sertakan `DEMO_MODE`, agar app mengambil data dari server. APK ini masih memakai signing bawaan scaffold: bisa dipasang untuk uji coba, belum untuk Play Store.
+
+Untuk APK dengan login Supabase, ekspor hanya konfigurasi publik dari environment backend:
+
+```powershell
+cd backend
+npm.cmd run config:mobile
+cd ../mobile
+flutter build apk --debug --dart-define-from-file=config/supabase.local.json
+```
+
+File konfigurasi lokal diabaikan Git dan tidak memuat secret/service-role key. `API_BASE_URL` default menunjuk domain Vercel di atas; katalog masih fixture jika environment Vercel tetap `DEMO_MODE=true`, meskipun login Supabase pada APK sudah aktif.

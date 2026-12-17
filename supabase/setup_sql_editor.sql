@@ -1,4 +1,4 @@
--- Satu kali jalan untuk project Supabase KOSONG: skema, RLS, bucket, dan 10 data demo.
+-- Satu kali jalan untuk project Supabase KOSONG: skema, RLS, bucket, dan 10 data demo, dan akun demo.
 -- Dibuat oleh scripts/bundle-sql.mjs. Untuk project yang sudah berisi skema lama, jalankan hanya migrasi terbaru.
 
 -- ===== supabase/migrations/202612130001_foundation.sql =====
@@ -111,10 +111,10 @@ commit;
 
 -- ===== supabase/migrations/202612150001_demo_records.sql =====
 -- Demo records may be published without media; real records still need every asset.
--- Run once on a project that already has the foundation + storage migrations.
+-- Safe to re-run. For a project that already has the foundation + storage migrations.
 begin;
-alter table public.collections add column is_demo boolean not null default false;
-alter table public.collections drop constraint published_assets_required;
+alter table public.collections add column if not exists is_demo boolean not null default false;
+alter table public.collections drop constraint if exists published_assets_required;
 alter table public.collections add constraint published_assets_required check (is_demo or not is_active or (
   nullif(trim(thumbnail_path),'') is not null and nullif(trim(glb_path),'') is not null and
   nullif(trim(usdz_path),'') is not null and nullif(trim(audio_path),'') is not null and
@@ -125,6 +125,50 @@ alter table public.collections add constraint published_assets_required check (i
 update public.collections
 set is_demo = true, is_active = true, name = regexp_replace(name, ' \(contoh demo\)$', '')
 where slug ~ '^demo-[0-9]+$' and code ~ '^MUSEUM-0(0[1-9]|10)$';
+commit;
+
+-- ===== supabase/migrations/202612150002_demo_user.sql =====
+-- Demo account for showing the sign-in flow. Safe to run more than once.
+-- Email: demo@museum-ar.test   Password: Demo-Museum-2026   (no favorites or visit history: starts empty)
+-- Remove before an official release: delete from auth.users where email = 'demo@museum-ar.test';
+create extension if not exists pgcrypto with schema extensions;
+do $$
+declare uid uuid;
+begin
+  select id into uid from auth.users where email = 'demo@museum-ar.test';
+  if uid is null then
+    uid := gen_random_uuid();
+    insert into auth.users (
+      instance_id, id, aud, role, email, encrypted_password, email_confirmed_at,
+      raw_app_meta_data, raw_user_meta_data, created_at, updated_at,
+      confirmation_token, recovery_token, email_change_token_new, email_change
+    ) values (
+      '00000000-0000-0000-0000-000000000000', uid, 'authenticated', 'authenticated',
+      'demo@museum-ar.test', extensions.crypt('Demo-Museum-2026', extensions.gen_salt('bf')), now(),
+      '{"provider":"email","providers":["email"]}', '{"display_name":"Pengunjung Demo","email_verified":true}',
+      now(), now(), '', '', '', ''
+    );
+    insert into auth.identities (id, user_id, provider_id, identity_data, provider, last_sign_in_at, created_at, updated_at)
+    values (
+      gen_random_uuid(), uid, uid::text,
+      jsonb_build_object('sub', uid::text, 'email', 'demo@museum-ar.test', 'email_verified', true),
+      'email', now(), now(), now()
+    );
+  end if;
+end $$;
+
+-- ===== supabase/migrations/202612150003_internal_function_privileges.sql =====
+-- Trigger helpers are invoked by PostgreSQL, not by visitor RPC requests.
+-- Supabase can grant EXECUTE directly to visitor roles in addition to PUBLIC.
+begin;
+revoke execute on function public.create_profile() from public, anon, authenticated;
+do $$
+begin
+  if to_regprocedure('public.rls_auto_enable()') is not null then
+    execute 'revoke execute on function public.rls_auto_enable() from public, anon, authenticated';
+  end if;
+end;
+$$;
 commit;
 
 -- ===== supabase/seed.sql =====
@@ -147,11 +191,12 @@ insert into public.collections (id,code,slug,name,summary,history,origin,categor
 insert into public.collections (id,code,slug,name,summary,history,origin,category_id,audio_transcript,source_note,attribution,is_featured,sort_order,is_active,is_demo) values ('10000000-0000-4000-8000-000000000010','MUSEUM-010','demo-10','Keramik berprovenans','Contoh koleksi untuk menjelajahi aplikasi. Informasi dan aset menunggu verifikasi kurator.','Draf demonstrasi. Sejarah, fungsi, asal komunitas, dan provenans belum disahkan oleh kurator. Entri ini bukan pernyataan kepemilikan sebuah museum.','Banjarmasin, Kalimantan Selatan','20000000-0000-4000-8000-000000000003','Transkrip narasi resmi belum tersedia. Koleksi ini merupakan contoh demo.','Menunggu konfirmasi kurator','Metadata simulasi; belum ada aset media resmi.',false,9,true,true) on conflict (id) do nothing;
 commit;
 
--- ===== Cek hasil: harus 4, 10, 10, 1, 2, 6 =====
+-- ===== Cek hasil: harus 4, 10, 10, 1, 2, 6, 1 =====
 select
   (select count(*) from public.categories) as kategori,
   (select count(*) from public.collections) as koleksi,
   (select count(*) from public.collections where is_active and is_demo) as koleksi_demo_aktif,
   (select count(*) from public.museum_settings) as pengaturan,
   (select count(*) from storage.buckets where id in ('museum-public','museum-drafts')) as bucket,
-  (select count(*) from pg_tables where schemaname = 'public' and rowsecurity) as tabel_rls;
+  (select count(*) from pg_tables where schemaname = 'public' and rowsecurity) as tabel_rls,
+  (select count(*) from auth.users where email = 'demo@museum-ar.test') as akun_demo;

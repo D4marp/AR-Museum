@@ -11,6 +11,9 @@
     "lint": "eslint .",
     "test": "vitest run",
     "smoke": "node scripts/smoke.mjs",
+    "smoke:supabase": "node scripts/smoke-supabase-live.mjs",
+    "config:mobile": "node scripts/write-mobile-config.mjs",
+    "smoke:supabase-api": "node scripts/smoke-supabase-api.mjs",
     "verify:deploy": "node scripts/verify-deploy.mjs"
   },
   "dependencies": {

@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import '../core/providers.dart';
 import '../features/onboarding/onboarding_screen.dart';
+import '../features/auth/login_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/explore/explore_screen.dart';
 import '../features/collection/detail_screen.dart';
@@ -41,6 +42,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           initial: state.extra is Collection ? state.extra as Collection : null,
         ),
       ),
+      GoRoute(path: '/login', builder: (_, _) => const LoginScreen()),
       GoRoute(path: '/settings', builder: (_, _) => const SettingsScreen()),
     ],
   );
@@ -94,6 +96,7 @@ class MuseumShell extends StatelessWidget {
     return Scaffold(
       body: child,
       bottomNavigationBar: NavigationBar(
+        labelTextStyle: const WidgetStatePropertyAll(TextStyle(fontSize: 11)),
         selectedIndex: paths.indexOf(location).clamp(0, 4),
         onDestinationSelected: (i) {
           if (i == 2) {

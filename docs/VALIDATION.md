@@ -1,5 +1,7 @@
 # Validasi fondasi
 
+Pembaruan 17 Desember 2026: MCP aktif, API Vercel memakai Supabase, APK demo terhubung tersedia, dan perjalanan Android untuk katalog/login/favorit cloud/logout lulus pada emulator API 35. Lihat [laporan verifikasi Supabase](SUPABASE_LIVE_VALIDATION.md) untuk bukti dan batas pengujian; tabel di bawah merupakan baseline pengujian fondasi.
+
 Pemeriksaan lokal pada Windows, 13 Desember 2026. Pemeriksaan ini membuktikan fondasi kode, bukan acceptance seluruh MVP.
 
 | Pemeriksaan | Hasil |

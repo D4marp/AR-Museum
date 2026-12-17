@@ -359,7 +359,7 @@ abstract class AppLocalizations {
   /// No description provided for @guestBody.
   ///
   /// In id, this message translates to:
-  /// **'Jelajahi koleksi dan simpan favorit tanpa akun. Fitur akun dan sinkronisasi akan tersedia pada tahap implementasi berikutnya.'**
+  /// **'Jelajahi koleksi dan simpan favorit tanpa akun. Masuk agar favorit dan riwayat tersimpan di akunmu.'**
   String get guestBody;
 
   /// No description provided for @about.
@@ -377,7 +377,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyBody.
   ///
   /// In id, this message translates to:
-  /// **'Pemindaian kamera diproses di perangkat. Fondasi ini menyimpan favorit, riwayat, dan katalog secara lokal; tidak membuat akun atau mengirim data pribadi. Media resmi belum disertakan.'**
+  /// **'Pemindaian kamera diproses di perangkat. Tanpa akun, favorit, riwayat, dan katalog hanya tersimpan di perangkat ini. Jika kamu masuk, favorit dan riwayat disimpan di akunmu (email dan nama tampilan). Media resmi belum disertakan.'**
   String get privacyBody;
 
   /// No description provided for @clearCache.
@@ -547,6 +547,150 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Kode koleksi'**
   String get codeLabel;
+
+  /// No description provided for @signIn.
+  ///
+  /// In id, this message translates to:
+  /// **'Masuk'**
+  String get signIn;
+
+  /// No description provided for @signUp.
+  ///
+  /// In id, this message translates to:
+  /// **'Daftar'**
+  String get signUp;
+
+  /// No description provided for @email.
+  ///
+  /// In id, this message translates to:
+  /// **'Email'**
+  String get email;
+
+  /// No description provided for @password.
+  ///
+  /// In id, this message translates to:
+  /// **'Kata sandi'**
+  String get password;
+
+  /// No description provided for @displayName.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama tampilan'**
+  String get displayName;
+
+  /// No description provided for @haveAccount.
+  ///
+  /// In id, this message translates to:
+  /// **'Sudah punya akun? Masuk'**
+  String get haveAccount;
+
+  /// No description provided for @noAccount.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum punya akun? Daftar'**
+  String get noAccount;
+
+  /// No description provided for @useDemo.
+  ///
+  /// In id, this message translates to:
+  /// **'Isi akun demo'**
+  String get useDemo;
+
+  /// No description provided for @demoHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Akun demo: demo@museum-ar.test · kata sandi Demo-Museum-2026'**
+  String get demoHint;
+
+  /// No description provided for @signOut.
+  ///
+  /// In id, this message translates to:
+  /// **'Keluar'**
+  String get signOut;
+
+  /// No description provided for @signedInAs.
+  ///
+  /// In id, this message translates to:
+  /// **'Masuk sebagai'**
+  String get signedInAs;
+
+  /// No description provided for @accountSynced.
+  ///
+  /// In id, this message translates to:
+  /// **'Favorit dan riwayat tersimpan di akunmu dan ikut ke perangkat lain.'**
+  String get accountSynced;
+
+  /// No description provided for @syncedToAccount.
+  ///
+  /// In id, this message translates to:
+  /// **'Tersinkron ke akunmu'**
+  String get syncedToAccount;
+
+  /// No description provided for @authBadCredentials.
+  ///
+  /// In id, this message translates to:
+  /// **'Email atau kata sandi salah.'**
+  String get authBadCredentials;
+
+  /// No description provided for @authEmailTaken.
+  ///
+  /// In id, this message translates to:
+  /// **'Email ini sudah terdaftar. Silakan masuk.'**
+  String get authEmailTaken;
+
+  /// No description provided for @authWeakPassword.
+  ///
+  /// In id, this message translates to:
+  /// **'Kata sandi terlalu lemah. Gunakan minimal 8 karakter.'**
+  String get authWeakPassword;
+
+  /// No description provided for @authNeedsConfirmation.
+  ///
+  /// In id, this message translates to:
+  /// **'Akun dibuat. Buka email konfirmasi, lalu masuk.'**
+  String get authNeedsConfirmation;
+
+  /// No description provided for @authOffline.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidak ada koneksi ke server. Coba lagi.'**
+  String get authOffline;
+
+  /// No description provided for @authUnknown.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum berhasil. Coba lagi sebentar lagi.'**
+  String get authUnknown;
+
+  /// No description provided for @authUnavailable.
+  ///
+  /// In id, this message translates to:
+  /// **'Fitur akun belum tersedia pada versi ini.'**
+  String get authUnavailable;
+
+  /// No description provided for @fieldRequired.
+  ///
+  /// In id, this message translates to:
+  /// **'Wajib diisi'**
+  String get fieldRequired;
+
+  /// No description provided for @fieldEmail.
+  ///
+  /// In id, this message translates to:
+  /// **'Format email belum benar'**
+  String get fieldEmail;
+
+  /// No description provided for @fieldPassword.
+  ///
+  /// In id, this message translates to:
+  /// **'Minimal 8 karakter'**
+  String get fieldPassword;
+
+  /// No description provided for @showPassword.
+  ///
+  /// In id, this message translates to:
+  /// **'Tampilkan kata sandi'**
+  String get showPassword;
 }
 
 class _AppLocalizationsDelegate
