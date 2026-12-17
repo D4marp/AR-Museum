@@ -16,7 +16,7 @@ const tap = label => { const n = see(label); shell(`input tap ${n.x} ${n.y}`); w
 shell(`pm clear ${app}`); shell(`pm grant ${app} android.permission.CAMERA`); shell(`am start -W -n ${app}/.MainActivity`);
 tap('Lewati'); see('Warisan yang hidup');
 tap('Pindai'); see('Miniatur Jukung'); see('Koleksi'); run('shot', '20-hasil-pindai');
-run('back'); tap('Favorit'); tap('Riwayat'); see('Miniatur Jukung'); run('shot', '23-riwayat-pindai-kamera');
+run('back'); tap('Koleksi'); tap('Riwayat'); see('Miniatur Jukung'); run('shot', '23-riwayat-pindai-kamera');
 const file = new URL('../artifacts/android/v2/report.json', import.meta.url);
 const report = JSON.parse(readFileSync(file, 'utf8'));
 report.qrDecodedByCamera = true;
