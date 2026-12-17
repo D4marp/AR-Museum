@@ -311,7 +311,7 @@ abstract class AppLocalizations {
   /// No description provided for @savedTab.
   ///
   /// In id, this message translates to:
-  /// **'Koleksi'**
+  /// **'Disimpan'**
   String get savedTab;
 
   /// No description provided for @history.

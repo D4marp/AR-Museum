@@ -120,7 +120,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get favorites => 'Favorit';
 
   @override
-  String get savedTab => 'Koleksi';
+  String get savedTab => 'Disimpan';
 
   @override
   String get history => 'Riwayat';
