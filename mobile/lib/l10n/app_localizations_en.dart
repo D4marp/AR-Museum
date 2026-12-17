@@ -19,7 +19,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scan => 'Pindai';
 
   @override
-  String get saved => 'Tersimpan';
+  String get saved => 'Favorit';
 
   @override
   String get profile => 'Profil';
