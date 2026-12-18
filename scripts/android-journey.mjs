@@ -49,7 +49,7 @@ tap('Beranda'); tap('Jelajah'); tap('Cari nama'); type('jukung'); see('Miniatur 
 tap('Miniatur Jukung'); see('Koleksi'); see('Jelajahi AR'); shot('09-detail');
 if (see('Jelajahi AR').enabled !== 'false') throw new Error('Tombol AR seharusnya nonaktif');
 ok('Detail koleksi; tombol AR nonaktif dengan penjelasan');
-tap('Simpan favorit'); see('Hapus favorit'); run('swipe', 'up'); tap('Baca transkrip'); see('Transkrip narasi resmi belum tersedia'); shot('10-detail-transkrip'); ok('Favorit disimpan dan transkrip terbuka');
+tap('Simpan koleksi'); see('Hapus koleksi tersimpan'); run('swipe', 'up'); tap('Baca transkrip'); see('Transkrip narasi resmi belum tersedia'); shot('10-detail-transkrip'); ok('Favorit disimpan dan transkrip terbuka');
 back(); see('Miniatur Jukung'); wait(1500);
 if (keyboardOpen()) throw new Error('Keyboard terbuka lagi setelah kembali dari detail');
 ok('Keyboard tidak muncul lagi setelah kembali dari detail');
@@ -75,7 +75,7 @@ const submit = code => {
 };
 submit('salah'); see('Gunakan kode berformat'); shot('14-kode-salah'); ok('Format kode salah ditolak');
 submit('MUSEUM-999'); see('Koleksi tidak ditemukan'); shot('15-kode-tidak-dikenal'); ok('Kode tidak dikenal ditolak');
-submit('museum-001'); see('Kain Sasirangan'); see('Simpan favorit'); ok('Kode manual membuka detail');
+submit('museum-001'); see('Kain Sasirangan'); see('Simpan koleksi'); ok('Kode manual membuka detail');
 back(); tap('Koleksi'); tap('Riwayat'); see('Kain Sasirangan'); shot('16-riwayat'); ok('Pemindaian tercatat di riwayat');
 
 tap('Profil'); see('Pengunjung tamu'); shot('17-profil');

@@ -16,9 +16,9 @@
   "demoHint": "Demo account: demo@museum-ar.test · password Demo-Museum-2026",
   "signOut": "Sign out",
   "signedInAs": "Signed in as",
-  "accountSynced": "Favorites and history are saved to your account and follow you to other devices.",
+  "accountSynced": "Saved collections and history are stored on your account and follow you to other devices.",
   "syncedToAccount": "Synced to your account",
-  "guestBody": "Explore the collection and save favorites without an account. Sign in to keep favorites and history on your account.",
+  "guestBody": "Explore the collection and save items without an account. Sign in to keep saved collections and history on your account.",
   "authBadCredentials": "Wrong email or password.",
   "authEmailTaken": "This email is already registered. Please sign in.",
   "authWeakPassword": "Password is too weak. Use at least 8 characters.",
@@ -30,5 +30,5 @@
   "fieldEmail": "Email format looks wrong",
   "fieldPassword": "At least 8 characters",
   "showPassword": "Show password",
-  "privacyBody": "Camera scanning is processed on the device. Without an account, favorites, history and the catalogue stay on this device. If you sign in, favorites and history are stored on your account (email and display name). Official media is not included yet."
+  "privacyBody": "Camera scanning is processed on the device. Without an account, saved collections, history and the catalogue stay on this device. If you sign in, saved collections and history are stored on your account (email and display name). Official media is not included yet."
 }

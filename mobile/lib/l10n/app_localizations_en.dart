@@ -111,13 +111,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Model 3D, AR, dan narasi belum tersedia pada fondasi ini. Aset resmi dan integrasi perangkat akan dikerjakan pada tahap berikutnya.';
 
   @override
-  String get save => 'Simpan favorit';
+  String get save => 'Simpan koleksi';
 
   @override
-  String get unsave => 'Hapus favorit';
+  String get unsave => 'Hapus koleksi tersimpan';
 
   @override
-  String get favorites => 'Favorit';
+  String get favorites => 'Koleksi tersimpan';
 
   @override
   String get savedTab => 'Disimpan';
@@ -130,7 +130,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get emptyFavoritesBody =>
-      'Ketuk ikon simpan pada detail koleksi. Favorit tersimpan di perangkat tanpa akun.';
+      'Ketuk ikon simpan pada detail koleksi. Koleksi tersimpan ada di perangkat ini, tanpa perlu akun.';
 
   @override
   String get emptyHistory => 'Perjalananmu dimulai di sini';
@@ -150,7 +150,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guestBody =>
-      'Explore the collection and save favorites without an account. Sign in to keep favorites and history on your account.';
+      'Explore the collection and save items without an account. Sign in to keep saved collections and history on your account.';
 
   @override
   String get about => 'Tentang aplikasi';
@@ -160,14 +160,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyBody =>
-      'Camera scanning is processed on the device. Without an account, favorites, history and the catalogue stay on this device. If you sign in, favorites and history are stored on your account (email and display name). Official media is not included yet.';
+      'Camera scanning is processed on the device. Without an account, saved collections, history and the catalogue stay on this device. If you sign in, saved collections and history are stored on your account (email and display name). Official media is not included yet.';
 
   @override
   String get clearCache => 'Hapus cache katalog';
 
   @override
   String get cacheCleared =>
-      'Cache katalog dihapus. Favorit dan riwayat tetap tersimpan.';
+      'Cache katalog dihapus. Koleksi tersimpan dan riwayat tetap ada.';
 
   @override
   String get scanTitle => 'Temukan cerita di balik koleksi';
@@ -289,7 +289,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accountSynced =>
-      'Favorites and history are saved to your account and follow you to other devices.';
+      'Saved collections and history are stored on your account and follow you to other devices.';
 
   @override
   String get syncedToAccount => 'Synced to your account';

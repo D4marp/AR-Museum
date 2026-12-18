@@ -41,9 +41,9 @@ void main() {
       await tester.ensureVisible(find.text('Kain Sasirangan'));
       await tester.tap(find.text('Kain Sasirangan'));
       await tester.pumpAndSettle();
-      await tester.tap(find.byTooltip('Simpan favorit'));
+      await tester.tap(find.byTooltip('Simpan koleksi'));
       await tester.pumpAndSettle();
-      expect(find.byTooltip('Hapus favorit'), findsOneWidget);
+      expect(find.byTooltip('Hapus koleksi tersimpan'), findsOneWidget);
       await tester.tap(find.byType(BackButton));
       await tester.pumpAndSettle();
       // Returning from detail must not reopen the search keyboard.

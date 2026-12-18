@@ -111,13 +111,13 @@ class AppLocalizationsId extends AppLocalizations {
       'Model 3D, AR, dan narasi belum tersedia pada fondasi ini. Aset resmi dan integrasi perangkat akan dikerjakan pada tahap berikutnya.';
 
   @override
-  String get save => 'Simpan favorit';
+  String get save => 'Simpan koleksi';
 
   @override
-  String get unsave => 'Hapus favorit';
+  String get unsave => 'Hapus koleksi tersimpan';
 
   @override
-  String get favorites => 'Favorit';
+  String get favorites => 'Koleksi tersimpan';
 
   @override
   String get savedTab => 'Disimpan';
@@ -130,7 +130,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get emptyFavoritesBody =>
-      'Ketuk ikon simpan pada detail koleksi. Favorit tersimpan di perangkat tanpa akun.';
+      'Ketuk ikon simpan pada detail koleksi. Koleksi tersimpan ada di perangkat ini, tanpa perlu akun.';
 
   @override
   String get emptyHistory => 'Perjalananmu dimulai di sini';
@@ -150,7 +150,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get guestBody =>
-      'Jelajahi koleksi dan simpan favorit tanpa akun. Masuk agar favorit dan riwayat tersimpan di akunmu.';
+      'Jelajahi koleksi dan simpan koleksi tanpa akun. Masuk agar koleksi tersimpan dan riwayat ada di akunmu.';
 
   @override
   String get about => 'Tentang aplikasi';
@@ -160,14 +160,14 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get privacyBody =>
-      'Pemindaian kamera diproses di perangkat. Tanpa akun, favorit, riwayat, dan katalog hanya tersimpan di perangkat ini. Jika kamu masuk, favorit dan riwayat disimpan di akunmu (email dan nama tampilan). Media resmi belum disertakan.';
+      'Pemindaian kamera diproses di perangkat. Tanpa akun, koleksi tersimpan, riwayat, dan katalog hanya ada di perangkat ini. Jika kamu masuk, koleksi tersimpan dan riwayat disimpan di akunmu (email dan nama tampilan). Media resmi belum disertakan.';
 
   @override
   String get clearCache => 'Hapus cache katalog';
 
   @override
   String get cacheCleared =>
-      'Cache katalog dihapus. Favorit dan riwayat tetap tersimpan.';
+      'Cache katalog dihapus. Koleksi tersimpan dan riwayat tetap ada.';
 
   @override
   String get scanTitle => 'Temukan cerita di balik koleksi';
@@ -289,7 +289,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get accountSynced =>
-      'Favorit dan riwayat tersimpan di akunmu dan ikut ke perangkat lain.';
+      'Koleksi tersimpan dan riwayat ada di akunmu dan ikut ke perangkat lain.';
 
   @override
   String get syncedToAccount => 'Tersinkron ke akunmu';

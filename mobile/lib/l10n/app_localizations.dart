@@ -293,19 +293,19 @@ abstract class AppLocalizations {
   /// No description provided for @save.
   ///
   /// In id, this message translates to:
-  /// **'Simpan favorit'**
+  /// **'Simpan koleksi'**
   String get save;
 
   /// No description provided for @unsave.
   ///
   /// In id, this message translates to:
-  /// **'Hapus favorit'**
+  /// **'Hapus koleksi tersimpan'**
   String get unsave;
 
   /// No description provided for @favorites.
   ///
   /// In id, this message translates to:
-  /// **'Favorit'**
+  /// **'Koleksi tersimpan'**
   String get favorites;
 
   /// No description provided for @savedTab.
@@ -329,7 +329,7 @@ abstract class AppLocalizations {
   /// No description provided for @emptyFavoritesBody.
   ///
   /// In id, this message translates to:
-  /// **'Ketuk ikon simpan pada detail koleksi. Favorit tersimpan di perangkat tanpa akun.'**
+  /// **'Ketuk ikon simpan pada detail koleksi. Koleksi tersimpan ada di perangkat ini, tanpa perlu akun.'**
   String get emptyFavoritesBody;
 
   /// No description provided for @emptyHistory.
@@ -365,7 +365,7 @@ abstract class AppLocalizations {
   /// No description provided for @guestBody.
   ///
   /// In id, this message translates to:
-  /// **'Jelajahi koleksi dan simpan favorit tanpa akun. Masuk agar favorit dan riwayat tersimpan di akunmu.'**
+  /// **'Jelajahi koleksi dan simpan koleksi tanpa akun. Masuk agar koleksi tersimpan dan riwayat ada di akunmu.'**
   String get guestBody;
 
   /// No description provided for @about.
@@ -383,7 +383,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyBody.
   ///
   /// In id, this message translates to:
-  /// **'Pemindaian kamera diproses di perangkat. Tanpa akun, favorit, riwayat, dan katalog hanya tersimpan di perangkat ini. Jika kamu masuk, favorit dan riwayat disimpan di akunmu (email dan nama tampilan). Media resmi belum disertakan.'**
+  /// **'Pemindaian kamera diproses di perangkat. Tanpa akun, koleksi tersimpan, riwayat, dan katalog hanya ada di perangkat ini. Jika kamu masuk, koleksi tersimpan dan riwayat disimpan di akunmu (email dan nama tampilan). Media resmi belum disertakan.'**
   String get privacyBody;
 
   /// No description provided for @clearCache.
@@ -395,7 +395,7 @@ abstract class AppLocalizations {
   /// No description provided for @cacheCleared.
   ///
   /// In id, this message translates to:
-  /// **'Cache katalog dihapus. Favorit dan riwayat tetap tersimpan.'**
+  /// **'Cache katalog dihapus. Koleksi tersimpan dan riwayat tetap ada.'**
   String get cacheCleared;
 
   /// No description provided for @scanTitle.
@@ -623,7 +623,7 @@ abstract class AppLocalizations {
   /// No description provided for @accountSynced.
   ///
   /// In id, this message translates to:
-  /// **'Favorit dan riwayat tersimpan di akunmu dan ikut ke perangkat lain.'**
+  /// **'Koleksi tersimpan dan riwayat ada di akunmu dan ikut ke perangkat lain.'**
   String get accountSynced;
 
   /// No description provided for @syncedToAccount.

@@ -146,7 +146,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       await capture('07-detail');
-      await tester.tap(find.byTooltip('Simpan favorit'));
+      await tester.tap(find.byTooltip('Simpan koleksi'));
       await tester.pumpAndSettle();
       expect(
         container.read(guestProvider).favorites,
@@ -213,7 +213,7 @@ void main() {
       );
       router.go('/saved');
       await tester.pumpAndSettle();
-      await tester.tap(find.byTooltip('Hapus favorit'));
+      await tester.tap(find.byTooltip('Hapus koleksi tersimpan'));
       await tester.pumpAndSettle();
       expect(container.read(guestProvider).favorites, isEmpty);
       await capture('15-favorit-kosong');

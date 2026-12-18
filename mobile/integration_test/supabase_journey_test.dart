@@ -176,11 +176,11 @@ void main() {
           () => find.byType(DetailScreen).evaluate().isNotEmpty,
           'Collection detail',
         );
-        if (added) await tap(find.byTooltip('Simpan favorit'));
+        if (added) await tap(find.byTooltip('Simpan koleksi'));
         await waitForCloud(true);
-        expect(find.byTooltip('Hapus favorit'), findsOneWidget);
+        expect(find.byTooltip('Hapus koleksi tersimpan'), findsOneWidget);
         if (added) {
-          await tap(find.byTooltip('Hapus favorit'));
+          await tap(find.byTooltip('Hapus koleksi tersimpan'));
           await waitForCloud(false);
         }
         await tap(find.byType(BackButton));
