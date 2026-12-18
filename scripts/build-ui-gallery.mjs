@@ -9,11 +9,11 @@ const titles = {
   '01-onboarding': 'Onboarding', '02-onboarding-scan': 'Panduan pemindaian',
   '03-beranda': 'Beranda', '04-jelajah': 'Jelajah katalog',
   '05-pencarian-kosong': 'Pencarian kosong', '06-pencarian': 'Pencarian koleksi',
-  '07-detail': 'Detail koleksi', '08-favorit': 'Favorit lokal',
+  '07-detail': 'Detail koleksi', '08-favorit': 'Koleksi tersimpan lokal',
   '09-riwayat-kosong': 'Riwayat kosong', '10-pindai-izin-ditolak': 'Pindai · izin ditolak (simulasi)',
   '11-kode-tidak-dikenal': 'Kode tidak dikenal', '12-riwayat': 'Riwayat pemindaian',
   '13-profil': 'Profil tamu', '14-pengaturan': 'Pengaturan dan privasi',
-  '15-favorit-kosong': 'Favorit kosong', '16-jelajah-teks-besar': 'Jelajah · teks 200%',
+  '15-favorit-kosong': 'Koleksi tersimpan kosong', '16-jelajah-teks-besar': 'Jelajah · teks 200%',
 };
 const panels = ['03-beranda','04-jelajah','07-detail','08-favorit','10-pindai-izin-ditolak','13-profil'];
 const width = 300, height = Math.round(844 * width / 390), margin = 24, header = 126, label = 42;

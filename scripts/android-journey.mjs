@@ -49,11 +49,11 @@ tap('Beranda'); tap('Jelajah'); tap('Cari nama'); type('jukung'); see('Miniatur 
 tap('Miniatur Jukung'); see('Koleksi'); see('Jelajahi AR'); shot('09-detail');
 if (see('Jelajahi AR').enabled !== 'false') throw new Error('Tombol AR seharusnya nonaktif');
 ok('Detail koleksi; tombol AR nonaktif dengan penjelasan');
-tap('Simpan koleksi'); see('Hapus koleksi tersimpan'); run('swipe', 'up'); tap('Baca transkrip'); see('Transkrip narasi resmi belum tersedia'); shot('10-detail-transkrip'); ok('Favorit disimpan dan transkrip terbuka');
+tap('Simpan koleksi'); see('Hapus koleksi tersimpan'); run('swipe', 'up'); tap('Baca transkrip'); see('Transkrip narasi resmi belum tersedia'); shot('10-detail-transkrip'); ok('Koleksi tersimpan disimpan dan transkrip terbuka');
 back(); see('Miniatur Jukung'); wait(1500);
 if (keyboardOpen()) throw new Error('Keyboard terbuka lagi setelah kembali dari detail');
 ok('Keyboard tidak muncul lagi setelah kembali dari detail');
-tap('Koleksi'); see('Tersimpan di perangkat ini'); see('Miniatur Jukung'); shot('11-favorit'); ok('Favorit muncul di Tersimpan');
+tap('Koleksi'); see('Tersimpan di perangkat ini'); see('Miniatur Jukung'); shot('11-favorit'); ok('Koleksi tersimpan muncul di halaman Koleksi');
 tap('Riwayat'); see('Perjalananmu dimulai di sini'); shot('12-riwayat-kosong'); ok('Riwayat kosong sebelum memindai');
 
 } else {
@@ -86,7 +86,7 @@ wait(5000); tap('Lisensi'); see('Powered by Flutter');
 for (let i = 0; i < 40 && !nodes().some(n => n.label.includes('PlusJakartaSans')); i++) shell('input swipe 540 1900 540 600 1500');
 see('PlusJakartaSans'); ok('Halaman lisensi font dapat dibuka');
 
-shell(`am force-stop ${app}`); launch(); see('Warisan yang hidup', 90000); tap('Koleksi'); see('Miniatur Jukung'); tap('Riwayat'); see('Kain Sasirangan'); ok('Favorit dan riwayat bertahan setelah app ditutup');
+shell(`am force-stop ${app}`); launch(); see('Warisan yang hidup', 90000); tap('Koleksi'); see('Miniatur Jukung'); tap('Riwayat'); see('Kain Sasirangan'); ok('Koleksi tersimpan dan riwayat bertahan setelah app ditutup');
 
 shell(`pm grant ${app} android.permission.CAMERA`);
 let decoded = false;

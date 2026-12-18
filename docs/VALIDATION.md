@@ -1,6 +1,6 @@
 # Validasi fondasi
 
-Pembaruan 17 Desember 2026: MCP aktif, API Vercel memakai Supabase, APK demo terhubung tersedia, dan perjalanan Android untuk katalog/login/favorit cloud/logout lulus pada emulator API 35. Lihat [laporan verifikasi Supabase](SUPABASE_LIVE_VALIDATION.md) untuk bukti dan batas pengujian; tabel di bawah merupakan baseline pengujian fondasi.
+Pembaruan 17 Desember 2026: MCP aktif, API Vercel memakai Supabase, APK demo terhubung tersedia, dan perjalanan Android untuk katalog/login/koleksi tersimpan cloud/logout lulus pada emulator API 35. Lihat [laporan verifikasi Supabase](SUPABASE_LIVE_VALIDATION.md) untuk bukti dan batas pengujian; tabel di bawah merupakan baseline pengujian fondasi.
 
 Pemeriksaan lokal pada Windows, 13 Desember 2026. Pemeriksaan ini membuktikan fondasi kode, bukan acceptance seluruh MVP.
 
@@ -20,9 +20,9 @@ Pemeriksaan lokal pada Windows, 13 Desember 2026. Pemeriksaan ini membuktikan fo
 | Supabase deployment / RLS nyata | Belum diuji; tes lokal memakai PostgreSQL PGlite dengan scaffold auth/storage |
 | ARCore / ARKit / audio / model parity | Belum diimplementasikan atau diuji |
 
-Tes widget mencakup onboarding yang dapat dilewati, navigasi guest, pencarian, detail dan penyimpanan favorit. Tes tampilan tambahan memakai viewport 390 × 844 dan text scale 200%. Tes core memeriksa validasi kode, konsistensi sepuluh demo, fallback offline, pemisahan cache environment, larangan menghidupkan koleksi dari cache setelah 404 server, persistensi favorit/riwayat dan validasi kontras branding.
+Tes widget mencakup onboarding yang dapat dilewati, navigasi guest, pencarian, detail dan penyimpanan koleksi tersimpan. Tes tampilan tambahan memakai viewport 390 × 844 dan text scale 200%. Tes core memeriksa validasi kode, konsistensi sepuluh demo, fallback offline, pemisahan cache environment, larangan menghidupkan koleksi dari cache setelah 404 server, persistensi koleksi tersimpan/riwayat dan validasi kontras branding.
 
-Pengujian perjalanan UI tambahan memakai font Lora/Plus Jakarta Sans asli dan mencakup seluruh route yang sudah diimplementasikan: dua langkah onboarding, beranda, kategori/search/empty, detail, tambah/hapus favorit, riwayat kosong, scanner saat izin ditolak, URL tidak valid, kode tidak dikenal, normalisasi input manual valid, satu event riwayat, hapus event, profil, pengaturan, hapus cache tanpa menghapus favorit, dan Jelajah pada text scale 200%. Kamera digantikan stub permission-denied; repository widget memakai snapshot fixture deterministik. I/O repository diuji secara terpisah pada core tests.
+Pengujian perjalanan UI tambahan memakai font Lora/Plus Jakarta Sans asli dan mencakup seluruh route yang sudah diimplementasikan: dua langkah onboarding, beranda, kategori/search/empty, detail, tambah/hapus koleksi tersimpan, riwayat kosong, scanner saat izin ditolak, URL tidak valid, kode tidak dikenal, normalisasi input manual valid, satu event riwayat, hapus event, profil, pengaturan, hapus cache tanpa menghapus koleksi tersimpan, dan Jelajah pada text scale 200%. Kamera digantikan stub permission-denied; repository widget memakai snapshot fixture deterministik. I/O repository diuji secara terpisah pada core tests.
 
 Pemeriksaan screenshot menemukan `fontFamily` belum ditetapkan pada beberapa override body dan label navigasi. Theme sudah diperbaiki untuk memakai Plus Jakarta Sans dan seluruh tes diulang hingga lulus.
 

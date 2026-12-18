@@ -2,13 +2,13 @@
 
 Baseline: PRD v1.2, 13 Desember 2026. Tahap saat ini: fondasi dan mobile core awal; bukan pernyataan seluruh acceptance criteria sudah lulus.
 
-Pembaruan 17 Desember 2026: Supabase asli terhubung, tiga migration tambahan diterapkan, akun demo terkonfirmasi, dan API Vercel memakai database dengan `DEMO_MODE=false`. Satu perjalanan Android untuk katalog live, login, tambah/hapus favorit cloud, dan logout lulus pada emulator API 35. APK demo internal tersedia; penyimpanan token dan fitur produksi masih membutuhkan penguatan. Laporan terbaru dan batas pengujian ada di [SUPABASE_LIVE_VALIDATION.md](SUPABASE_LIVE_VALIDATION.md). Tabel baseline di bawah menjelaskan tahap awal dan tidak menggantikan laporan terbaru.
+Pembaruan 17 Desember 2026: Supabase asli terhubung, tiga migration tambahan diterapkan, akun demo terkonfirmasi, dan API Vercel memakai database dengan `DEMO_MODE=false`. Satu perjalanan Android untuk katalog live, login, tambah/hapus koleksi tersimpan cloud, dan logout lulus pada emulator API 35. APK demo internal tersedia; penyimpanan token dan fitur produksi masih membutuhkan penguatan. Laporan terbaru dan batas pengujian ada di [SUPABASE_LIVE_VALIDATION.md](SUPABASE_LIVE_VALIDATION.md). Tabel baseline di bawah menjelaskan tahap awal dan tidak menggantikan laporan terbaru.
 
 | Area | Implementasi saat ini | Sisa pekerjaan |
 |---|---|---|
 | Discovery / konten | Working title netral, 10 kandidat berlabel demo | Konfirmasi museum, hak aset, metadata dan persetujuan kurator |
 | Flutter | Scaffold Android/iOS, Riverpod, go_router, Dio, theme/font lokal, ARB ID | QA tampilan fisik, screenshot review, ikon launcher final |
-| Guest | Onboarding, beranda, explore/search/filter, detail, favorit dan riwayat lokal | QA kamera QR dan barcode 40 percobaan, recovery lifecycle perangkat |
+| Guest | Onboarding, beranda, explore/search/filter, detail, koleksi tersimpan dan riwayat lokal | QA kamera QR dan barcode 40 percobaan, recovery lifecycle perangkat |
 | Katalog offline | Cache metadata per environment, refresh dan fallback offline | Atomic asset cache, progress/cancel, hash/size, LRU 150 MB dan invalidasi versi media |
 | Scanner | QR/Code128, normalisasi, validasi, manual, stop kamera sebelum detail, satu hasil per sesi | Uji izin ditolak, background/resume, pergantian kamera AR fisik |
 | Backend | Endpoint GET publik, validasi, error envelope, ETag | Proteksi rate limit lintas instance via platform, deployment dan p95 |

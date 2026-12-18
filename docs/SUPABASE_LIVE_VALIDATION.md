@@ -28,12 +28,12 @@ Hak EXECUTE langsung untuk `anon`, `authenticated`, dan `PUBLIC` pada trigger he
 - Pembacaan profil oleh pengunjung anonim ditolak.
 - Password salah ditolak; login akun demo berhasil.
 - Identitas terverifikasi dan profil hasil trigger sesuai akun.
-- Favorit dan riwayat akun dapat dibaca.
-- Penambahan favorit dengan `user_id` palsu ditolak oleh RLS (`42501`).
+- Koleksi tersimpan dan riwayat akun dapat dibaca.
+- Penambahan koleksi tersimpan dengan `user_id` palsu ditolak oleh RLS (`42501`).
 - Pemanggilan helper internal oleh pengunjung dan anggota ditolak.
 - Refresh session, logout session pengujian saja, dan penolakan refresh setelah logout berhasil.
 
-Tes tidak menyimpan token/password ke laporan dan tidak menghasilkan perubahan favorit/riwayat yang berhasil. Bukti terstruktur: `artifacts/supabase/live-smoke.json`. Skrip memakai akun demo yang memang sudah disediakan pada migration; bukan akun pengguna pribadi. Confirm email global tidak dimatikan.
+Tes tidak menyimpan token/password ke laporan dan tidak menghasilkan perubahan koleksi tersimpan/riwayat yang berhasil. Bukti terstruktur: `artifacts/supabase/live-smoke.json`. Skrip memakai akun demo yang memang sudah disediakan pada migration; bukan akun pengguna pribadi. Confirm email global tidak dimatikan.
 
 `npm.cmd run smoke:supabase-api` juga lulus **28 pemeriksaan HTTP** dengan server Next.js lokal dan `DEMO_MODE=false`: katalog benar-benar dibaca melalui publishable key/RLS dari Supabase, seluruh sepuluh pasangan detail/scan cocok, pengaturan/kategori tersedia, conditional GET menghasilkan 304, kode asing 404, dan input rusak 400. Bukti: `artifacts/supabase/local-api-smoke.json`. Server loopback pengujian ditutup otomatis setelah selesai.
 
@@ -64,7 +64,7 @@ Pemeriksaan paket: `org.museumguide.museum_ar`, versi `0.1.0`/1, Android minimum
 
 Pada 17 Desember 2026, **satu perjalanan integration test Android lulus sepenuhnya** (`All tests passed`, exit 0), melalui `flutter test integration_test/supabase_journey_test.dart` dengan konfigurasi Supabase asli. Perangkat pengujian: emulator Android 15/API 35, AVD QA terpisah, layar 720 x 1280 dengan density 420. Kode aplikasi dan konfigurasi publik sama dengan APK handoff; APK pengujian memakai entrypoint tes tersendiri dan tidak didistribusikan.
 
-Alur yang dibuktikan: startup/onboarding tamu, katalog live 10 koleksi tanpa fallback offline, navigasi Profil, login akun demo ke Supabase asli, pencarian dan detail koleksi, penambahan favorit yang dibaca kembali dari database, penghapusan favorit yang dikonfirmasi di database, tombol kembali, dan logout lokal melalui UI. Data favorit yang sudah ada tidak dihapus oleh tes; sesi QA ditutup pada teardown. Penyimpanan lokal QA memakai prefix terpisah.
+Alur yang dibuktikan: startup/onboarding tamu, katalog live 10 koleksi tanpa fallback offline, navigasi Profil, login akun demo ke Supabase asli, pencarian dan detail koleksi, penambahan koleksi tersimpan yang dibaca kembali dari database, penghapusan koleksi tersimpan yang dikonfirmasi di database, tombol kembali, dan logout lokal melalui UI. Data koleksi tersimpan yang sudah ada tidak dihapus oleh tes; sesi QA ditutup pada teardown. Penyimpanan lokal QA memakai prefix terpisah.
 
 Helper tes menangani pengguliran pada layar kecil dan menggunakan widget `BackButton` agar tidak bergantung pada label bahasa Inggris. Analisis statis `dart analyze integration_test` juga lulus tanpa temuan. Bukti akhir: `artifacts/supabase/android-integration-test.log`, `android-integration-results.json`, dan `android-integration-analyze.log`. Pengujian ini tidak mencakup kamera QR, perangkat fisik, iOS, performa, AR, model 3D, atau audio.
 

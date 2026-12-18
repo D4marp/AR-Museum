@@ -45,11 +45,11 @@ Capture-MuseumScreen 'jelajah'
 Tap-MuseumLabel 'Kain Sasirangan'
 Assert-MuseumLabel 'Koleksi'
 $museumDetail = Read-MuseumUi
-if (Find-MuseumNode $museumDetail 'Simpan favorit') { Tap-MuseumLabel 'Simpan favorit' }
-Assert-MuseumLabel 'Hapus favorit'
+if (Find-MuseumNode $museumDetail 'Simpan koleksi') { Tap-MuseumLabel 'Simpan koleksi' }
+Assert-MuseumLabel 'Hapus koleksi tersimpan'
 Capture-MuseumScreen 'detail-favorit'
 & $museumAdb -s $Serial shell input keyevent 4
-Tap-MuseumLabel 'Tersimpan'
+Tap-MuseumLabel 'Koleksi'
 Assert-MuseumLabel 'Kain Sasirangan'
 Capture-MuseumScreen 'favorit'
 Tap-MuseumLabel 'Profil'
@@ -63,7 +63,7 @@ Capture-MuseumScreen 'pengaturan'
 & $museumAdb -s $Serial shell am force-stop org.museumguide.museum_ar
 & $museumAdb -s $Serial shell am start -W -n org.museumguide.museum_ar/.MainActivity | Out-Null
 Assert-MuseumLabel 'Warisan yang hidup'
-Tap-MuseumLabel 'Tersimpan'
+Tap-MuseumLabel 'Koleksi'
 Assert-MuseumLabel 'Kain Sasirangan'
 $museumChecks.Add('Favorite persists after force-stop and relaunch')
 $museumPid = (& $museumAdb -s $Serial shell pidof org.museumguide.museum_ar).Trim()

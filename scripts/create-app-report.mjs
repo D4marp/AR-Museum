@@ -33,7 +33,7 @@ await screens('01 · MULAI', 'Langsung dipakai, tanpa akun.', 'Dua layar pengant
 await screens('02 · JELAJAH', 'Mencari koleksi.', 'Pencarian nama, kategori, atau asal, dengan filter kategori.',
   [['05-jelajah', 'Semua koleksi'], ['06-filter', 'Filter Tekstil'], ['08-pencarian', 'Hasil pencarian'], ['07-pencarian-kosong', 'Tanpa hasil']]);
 await screens('03 · DETAIL', 'Satu halaman untuk satu cerita.', 'Ringkasan, asal, cerita, transkrip, dan sumber. Tombol AR, 3D, dan audio sengaja nonaktif sampai asetnya tersedia.',
-  [['09-detail', 'Detail koleksi'], ['10-detail-transkrip', 'Transkrip dan sumber'], ['11-favorit', 'Favorit tersimpan']]);
+  [['09-detail', 'Detail koleksi'], ['10-detail-transkrip', 'Transkrip dan sumber'], ['11-favorit', 'Koleksi tersimpan tersimpan']]);
 await screens('04 · PINDAI', 'Pindai QR, atau ketik kode.', 'QR membuka koleksinya langsung (diuji dengan kamera virtual emulator). Jika kamera tidak diizinkan, pengunjung mengetik kode koleksi.',
   [['13-pindai-ditolak', 'Izin kamera ditolak'], ['20-hasil-pindai', 'Hasil pindai QR'], ['15-kode-tidak-dikenal', 'Kode tidak dikenal'], ['16-riwayat', 'Riwayat kunjungan']]);
 await screens('05 · PROFIL', 'Tamu, pengaturan, dan teks besar.', 'Profil tamu, informasi privasi, dan tampilan pada ukuran teks sistem dua kali lipat.',
@@ -46,7 +46,7 @@ pages.push(`<div class="eyebrow">06 · PENGUJIAN</div><h2>Apa yang sudah diperik
 <ul class="checks">${result.checks.map(c => `<li>${c}</li>`).join('')}</ul>
 ${result.partial ? '<p class="note"><b>Belum selesai diuji di emulator:</b> pemindaian QR lewat kamera dan tampilan teks 200% di perangkat.</p>' : ''}<p class="note">Sebelumnya juga lulus: analisis kode Flutter, 9 tes Flutter, 10 tes API dan database, serta 33 permintaan uji ke server lokal.</p>`);
 pages.push(`<div class="eyebrow">07 · PERBAIKAN DAN SISA PEKERJAAN</div><h2>Status sebenarnya.</h2><div class="columns">
-<section><h3>Diperbaiki pada putaran ini</h3><ul><li>Desain putih-teal sesuai usulan diterapkan ke aplikasi.</li><li>Ruang kosong besar di daftar koleksi dihilangkan.</li><li>Keyboard tidak lagi muncul sendiri setelah kembali dari detail.</li><li>Layar kamera ditolak kini terbaca; tombol flash nonaktif.</li><li>Label ganda pada input kode dihapus.</li><li>Riwayat menampilkan jam; favorit menampilkan gambar.</li></ul></section>
+<section><h3>Diperbaiki pada putaran ini</h3><ul><li>Desain putih-teal sesuai usulan diterapkan ke aplikasi.</li><li>Ruang kosong besar di daftar koleksi dihilangkan.</li><li>Keyboard tidak lagi muncul sendiri setelah kembali dari detail.</li><li>Layar kamera ditolak kini terbaca; tombol flash nonaktif.</li><li>Label ganda pada input kode dihapus.</li><li>Riwayat menampilkan jam; koleksi tersimpan menampilkan gambar.</li></ul></section>
 <section><h3>Belum ada</h3><ul><li>AR, penampil 3D, dan narasi audio.</li><li>Akun dan sinkronisasi.</li><li>Server produksi (belum di-deploy).</li><li>Uji di ponsel fisik Android.</li><li>Build dan uji iOS.</li></ul></section>
 <section><h3>Dibutuhkan dari pengelola museum</h3><ul><li>Nama dan identitas resmi.</li><li>Daftar koleksi yang disetujui kurator.</li><li>Foto, model 3D, dan narasi beserta izin pakainya.</li><li>Sumber dan atribusi tiap koleksi.</li></ul></section></div>`);
 

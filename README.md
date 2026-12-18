@@ -6,7 +6,7 @@ Implementasi awal PRD v1.2: Flutter Android/iOS, Next.js API-only, dan Supabase.
 
 Fondasi dan alur mobile dasar sudah diimplementasikan. Ini **belum MVP P0 lengkap**. Lihat [status implementasi](docs/IMPLEMENTATION.md) untuk cakupan dan gate berikutnya.
 
-- Flutter: onboarding dapat dilewati, navigasi lima tujuan, beranda, katalog dengan pencarian/filter, kamera QR/Code 128 dan kode manual, detail/transkrip, favorit/riwayat guest lokal, cache metadata, profil tamu dan bantuan.
+- Flutter: onboarding dapat dilewati, navigasi lima tujuan, beranda, katalog dengan pencarian/filter, kamera QR/Code 128 dan kode manual, detail/transkrip, koleksi tersimpan/riwayat guest lokal, cache metadata, profil tamu dan bantuan.
 - API: status, health, museum, kategori, katalog aktif, detail dan lookup kode. Error envelope, ETag, validasi, cache publik; tidak ada endpoint akun yang pura-pura berfungsi.
 - SQL: tabel, constraint, index, profile trigger, RLS kepemilikan, bucket publik/private. Sepuluh seed bertanda **demo** (`is_demo`) dan aktif tanpa media; koleksi asli tetap ditolak aktivasinya jika metadata aset wajib belum lengkap.
 - Desain: warna PRD, font Lora dan Plus Jakarta Sans dibundel beserta OFL, resource bahasa Indonesia; resource Inggris disiapkan tetapi belum diterjemahkan/diaktifkan.
