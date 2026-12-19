@@ -71,6 +71,7 @@ enum AuthProblem {
   weakPassword,
   needsConfirmation,
   offline,
+  demoAccount,
   unknown,
 }
 
@@ -186,6 +187,42 @@ class SupabaseClientLite {
     if (r.statusCode == 200) return AuthSession.fromResponse(_json(r));
     if (r.statusCode == 400 || r.statusCode == 401) return null; // revoked
     throw AuthException(AuthProblem.unknown);
+  }
+
+  /// Looks successful for any address: the server never reveals which e-mail
+  /// addresses have an account.
+  Future<void> sendPasswordReset(String email) async {
+    final r = await _call(
+      () => dio.post(
+        '$url/auth/v1/recover',
+        data: jsonEncode({'email': email}),
+        options: _options(),
+      ),
+    );
+    if (r.statusCode == null || r.statusCode! >= 400) {
+      throw AuthException(AuthProblem.unknown);
+    }
+  }
+
+  /// Deletes the signed-in account on the server (favorites and history go
+  /// with it). The shared demo account is refused by the database.
+  Future<void> deleteAccount(AuthSession s) async {
+    final r = await _call(
+      () => dio.post(
+        '$url/rest/v1/rpc/delete_my_account',
+        data: '{}',
+        options: _options(s.accessToken),
+      ),
+    );
+    if (r.statusCode == 401) throw AuthException(AuthProblem.badCredentials);
+    if (r.statusCode == null || r.statusCode! >= 300) {
+      final text = '${_json(r)['message'] ?? ''}';
+      throw AuthException(
+        text.contains('demo_account')
+            ? AuthProblem.demoAccount
+            : AuthProblem.unknown,
+      );
+    }
   }
 
   Future<void> signOut(AuthSession session) async {
@@ -304,6 +341,23 @@ class AuthController extends Notifier<AuthSession?> {
     final current = state;
     await _store(null);
     if (current != null) await ref.read(supabaseProvider).signOut(current);
+  }
+
+  Future<void> requestPasswordReset(String email) =>
+      ref.read(supabaseProvider).sendPasswordReset(email.trim());
+
+  /// Removes the account on the server, then every local trace of it.
+  Future<void> deleteAccount() async {
+    final current = await fresh();
+    if (current == null) throw AuthException(AuthProblem.badCredentials);
+    await ref.read(supabaseProvider).deleteAccount(current);
+    final prefs = ref.read(preferencesProvider);
+    for (final key in prefs.getKeys().toList()) {
+      if (key.startsWith('user.v1.${current.userId}.')) {
+        await prefs.remove(key);
+      }
+    }
+    await _store(null);
   }
 
   /// A valid token for the next request, refreshing it when it is about to

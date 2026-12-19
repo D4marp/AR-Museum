@@ -6,6 +6,7 @@ const parts = [
   'supabase/migrations/202612150001_demo_records.sql',
   'supabase/migrations/202612150002_demo_user.sql',
   'supabase/migrations/202612150003_internal_function_privileges.sql',
+  'supabase/migrations/202612150004_delete_account.sql',
   'supabase/seed.sql',
 ];
 const sql = [
@@ -27,7 +28,7 @@ writeFileSync('supabase/setup_sql_editor.sql', sql);
 // Update for an existing foundation: demo records, demo account, and internal RPC grants.
 const update = [
   '-- Update untuk project yang SUDAH punya skema: data demo aktif + akun demo. Aman dijalankan ulang.',
-  ...['supabase/migrations/202612150001_demo_records.sql', 'supabase/migrations/202612150002_demo_user.sql', 'supabase/migrations/202612150003_internal_function_privileges.sql'].map(p => `\n-- ===== ${p} =====\n` + readFileSync(p, 'utf8').trim()),
+  ...['supabase/migrations/202612150001_demo_records.sql', 'supabase/migrations/202612150002_demo_user.sql', 'supabase/migrations/202612150003_internal_function_privileges.sql', 'supabase/migrations/202612150004_delete_account.sql'].map(p => `\n-- ===== ${p} =====\n` + readFileSync(p, 'utf8').trim()),
   `\n-- ===== Cek hasil: harus 10 dan 1 =====\nselect
   (select count(*) from public.collections where is_active and is_demo) as koleksi_demo_aktif,
   (select count(*) from auth.users where email = 'demo@museum-ar.test') as akun_demo;`,

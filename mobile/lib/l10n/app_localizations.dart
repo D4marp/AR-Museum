@@ -668,6 +668,60 @@ abstract class AppLocalizations {
   /// **'Belum berhasil. Coba lagi sebentar lagi.'**
   String get authUnknown;
 
+  /// No description provided for @forgotPassword.
+  ///
+  /// In id, this message translates to:
+  /// **'Lupa kata sandi?'**
+  String get forgotPassword;
+
+  /// No description provided for @resetSent.
+  ///
+  /// In id, this message translates to:
+  /// **'Jika email terdaftar, tautan untuk mengatur ulang kata sandi sudah dikirim. Cek kotak masuk dan folder spam.'**
+  String get resetSent;
+
+  /// No description provided for @resetNeedsEmail.
+  ///
+  /// In id, this message translates to:
+  /// **'Isi email di atas dulu, lalu ketuk Lupa kata sandi.'**
+  String get resetNeedsEmail;
+
+  /// No description provided for @deleteAccount.
+  ///
+  /// In id, this message translates to:
+  /// **'Hapus akun'**
+  String get deleteAccount;
+
+  /// No description provided for @deleteAccountTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Hapus akun ini?'**
+  String get deleteAccountTitle;
+
+  /// No description provided for @deleteAccountBody.
+  ///
+  /// In id, this message translates to:
+  /// **'Akun, koleksi tersimpan, dan riwayat kunjungan di akun ini dihapus permanen dan tidak bisa dikembalikan. Data di perangkat sebagai tamu tidak ikut terhapus.'**
+  String get deleteAccountBody;
+
+  /// No description provided for @deleteAccountConfirm.
+  ///
+  /// In id, this message translates to:
+  /// **'Hapus permanen'**
+  String get deleteAccountConfirm;
+
+  /// No description provided for @cancel.
+  ///
+  /// In id, this message translates to:
+  /// **'Batal'**
+  String get cancel;
+
+  /// No description provided for @authDemoProtected.
+  ///
+  /// In id, this message translates to:
+  /// **'Akun demo dipakai bersama dan tidak bisa dihapus.'**
+  String get authDemoProtected;
+
   /// No description provided for @authUnavailable.
   ///
   /// In id, this message translates to:

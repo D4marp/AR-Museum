@@ -8,6 +8,50 @@ import '../../shared/widgets/catalog_widgets.dart';
 
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
+
+  Future<void> _delete(BuildContext context, WidgetRef ref) async {
+    final s = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(s.deleteAccountTitle),
+        content: Text(s.deleteAccountBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(s.cancel),
+          ),
+          FilledButton(
+            key: const Key('profile-delete-confirm'),
+            style: FilledButton.styleFrom(
+              backgroundColor: Theme.of(ctx).colorScheme.error,
+              foregroundColor: Theme.of(ctx).colorScheme.onError,
+            ),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(s.deleteAccountConfirm),
+          ),
+        ],
+      ),
+    );
+    if (ok != true) return;
+    try {
+      await ref.read(authProvider.notifier).deleteAccount();
+    } on AuthException catch (e) {
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(
+            e.problem == AuthProblem.demoAccount
+                ? s.authDemoProtected
+                : e.problem == AuthProblem.offline
+                ? s.authOffline
+                : s.authUnknown,
+          ),
+        ),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final s = AppLocalizations.of(context)!;
@@ -79,6 +123,18 @@ class ProfileScreen extends ConsumerWidget {
               icon: const Icon(Icons.logout),
               label: Text(s.signOut),
             ),
+            if (session.email != 'demo@museum-ar.test') ...[
+              const SizedBox(height: 12),
+              TextButton.icon(
+                key: const Key('profile-delete'),
+                onPressed: () => _delete(context, ref),
+                style: TextButton.styleFrom(
+                  foregroundColor: theme.colorScheme.error,
+                ),
+                icon: const Icon(Icons.delete_outline),
+                label: Text(s.deleteAccount),
+              ),
+            ],
           ],
           const SizedBox(height: 12),
           OutlinedButton.icon(

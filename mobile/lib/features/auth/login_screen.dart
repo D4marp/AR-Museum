@@ -37,6 +37,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     AuthProblem.weakPassword => s.authWeakPassword,
     AuthProblem.needsConfirmation => s.authNeedsConfirmation,
     AuthProblem.offline => s.authOffline,
+    AuthProblem.demoAccount => s.authDemoProtected,
     AuthProblem.unknown => s.authUnknown,
   };
 
@@ -69,6 +70,26 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       if (mounted) setState(() => _message = _text(s, e.problem));
     } catch (_) {
       if (mounted) setState(() => _message = s.authUnknown);
+    }
+    if (mounted) setState(() => _busy = false);
+  }
+
+  Future<void> _forgot() async {
+    final s = AppLocalizations.of(context)!;
+    final email = _email.text.trim();
+    if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(email)) {
+      setState(() => _message = s.resetNeedsEmail);
+      return;
+    }
+    setState(() {
+      _busy = true;
+      _message = null;
+    });
+    try {
+      await ref.read(authProvider.notifier).requestPasswordReset(email);
+      if (mounted) setState(() => _message = s.resetSent);
+    } on AuthException catch (e) {
+      if (mounted) setState(() => _message = _text(s, e.problem));
     }
     if (mounted) setState(() => _busy = false);
   }
@@ -160,7 +181,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     child: Text(
                       _message!,
                       style: TextStyle(
-                        color: _message == s.authNeedsConfirmation
+                        color:
+                            _message == s.authNeedsConfirmation ||
+                                _message == s.resetSent
                             ? theme.colorScheme.primary
                             : theme.colorScheme.error,
                       ),
@@ -179,6 +202,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         )
                       : Text(_register ? s.signUp : s.signIn),
                 ),
+                if (!_register)
+                  TextButton(
+                    key: const Key('login-forgot'),
+                    onPressed: _busy ? null : _forgot,
+                    child: Text(s.forgotPassword),
+                  ),
                 TextButton(
                   onPressed: _busy
                       ? null

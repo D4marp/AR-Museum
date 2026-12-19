@@ -316,6 +316,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authUnknown => 'That did not work. Please try again shortly.';
 
   @override
+  String get forgotPassword => 'Lupa kata sandi?';
+
+  @override
+  String get resetSent =>
+      'Jika email terdaftar, tautan untuk mengatur ulang kata sandi sudah dikirim. Cek kotak masuk dan folder spam.';
+
+  @override
+  String get resetNeedsEmail =>
+      'Isi email di atas dulu, lalu ketuk Lupa kata sandi.';
+
+  @override
+  String get deleteAccount => 'Hapus akun';
+
+  @override
+  String get deleteAccountTitle => 'Hapus akun ini?';
+
+  @override
+  String get deleteAccountBody =>
+      'Akun, koleksi tersimpan, dan riwayat kunjungan di akun ini dihapus permanen dan tidak bisa dikembalikan. Data di perangkat sebagai tamu tidak ikut terhapus.';
+
+  @override
+  String get deleteAccountConfirm => 'Hapus permanen';
+
+  @override
+  String get cancel => 'Batal';
+
+  @override
+  String get authDemoProtected =>
+      'Akun demo dipakai bersama dan tidak bisa dihapus.';
+
+  @override
   String get authUnavailable => 'Accounts are not available in this version.';
 
   @override

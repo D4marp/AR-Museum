@@ -40,11 +40,40 @@ beforeAll(async () => {
   await db.exec(await readFile(new URL('../../supabase/migrations/202612130002_storage.sql', import.meta.url), 'utf8'));
   await db.exec(await readFile(new URL('../../supabase/migrations/202612150001_demo_records.sql', import.meta.url), 'utf8'));
   await db.exec(await readFile(new URL('../../supabase/migrations/202612150002_demo_user.sql', import.meta.url), 'utf8'));
+  await db.exec(await readFile(new URL('../../supabase/migrations/202612150004_delete_account.sql', import.meta.url), 'utf8'));
   await db.exec(await readFile(new URL('../../supabase/seed.sql', import.meta.url), 'utf8'));
   await db.exec(`insert into auth.users(id,raw_user_meta_data) values ('${userA}','{"display_name":"A"}'),('${userB}','{"display_name":"B"}');`);
 }, 30000);
 afterEach(async () => { await db.exec('reset role; reset request.jwt.claim.sub;'); });
 afterAll(async () => db.close());
+describe('delete own account', () => {
+  const userC = '30000000-0000-4000-8000-000000000003';
+  it('removes only the caller with their data, and refuses visitors', async () => {
+    await db.exec(`insert into auth.users(id,raw_user_meta_data) values ('${userC}','{"display_name":"C"}')`);
+    await db.exec(`insert into public.favorites(user_id,collection_id) values ('${userC}','${active}')`);
+    await db.exec('set role anon');
+    await expect(db.exec('select public.delete_my_account()')).rejects.toThrow(/permission denied/);
+    await db.exec('reset role');
+    await db.exec('set role authenticated');
+    await expect(db.exec('select public.delete_my_account()')).rejects.toThrow(/not_signed_in/);
+    await db.exec('reset role');
+    await asUser(userC);
+    await db.exec('select public.delete_my_account()');
+    await db.exec('reset role');
+    for (const q of ['select 1 from auth.users where id = $1', 'select 1 from public.favorites where user_id = $1', 'select 1 from public.profiles where id = $1']) {
+      expect((await db.query(q, [userC])).rows).toHaveLength(0);
+    }
+    expect((await db.query('select 1 from auth.users where id in ($1,$2)', [userA, userB])).rows).toHaveLength(2);
+  });
+  it('refuses the shared demo account', async () => {
+    await db.exec(await readFile(new URL('../../supabase/migrations/202612150002_demo_user.sql', import.meta.url), 'utf8'));
+    const demo = (await db.query<{ id: string }>("select id from auth.users where email = 'demo@museum-ar.test'")).rows[0].id;
+    await asUser(demo);
+    await expect(db.exec('select public.delete_my_account()')).rejects.toThrow(/demo_account/);
+    await db.exec('reset role');
+    expect((await db.query('select 1 from auth.users where id = $1', [demo])).rows).toHaveLength(1);
+  });
+});
 describe('demo account', () => {
   it('creates one confirmed email login with a profile, no data, and is safe to run twice', async () => {
     const sql = await readFile(new URL('../../supabase/migrations/202612150002_demo_user.sql', import.meta.url), 'utf8');

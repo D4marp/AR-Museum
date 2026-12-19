@@ -19,6 +19,7 @@ class FakeSupabase implements HttpClientAdapter {
   final calls = <Recorded>[];
   final favorites = <String>{};
   bool signUpNeedsConfirmation = false;
+  bool deleted = false, deleteRefusedAsDemo = false;
   ResponseBody _json(int status, Object body) => ResponseBody.fromString(
     jsonEncode(body),
     status,
@@ -68,6 +69,12 @@ class FakeSupabase implements HttpClientAdapter {
           : _json(200, _tokens);
     }
     if (path.endsWith('/auth/v1/logout')) return _json(204, {});
+    if (path.endsWith('/auth/v1/recover')) return _json(200, {});
+    if (path.endsWith('/rest/v1/rpc/delete_my_account')) {
+      if (deleteRefusedAsDemo) return _json(403, {'message': 'demo_account'});
+      deleted = true;
+      return _json(204, {});
+    }
     if (path.endsWith('/rest/v1/favorites')) {
       if (o.method == 'GET') {
         return _json(200, [
@@ -223,6 +230,47 @@ void main() {
     expect(Uri.parse(logout.path).queryParameters['scope'], 'local');
     expect(container.read(authProvider), isNull);
     expect(container.read(guestProvider).favorites, isEmpty);
+  });
+
+  test('password reset posts the e-mail to Supabase', () async {
+    await container
+        .read(authProvider.notifier)
+        .requestPasswordReset(' demo@museum-ar.test ');
+    final call = fake.calls.single;
+    expect(Uri.parse(call.path).path, endsWith('/auth/v1/recover'));
+    expect((call.body as Map)['email'], 'demo@museum-ar.test');
+  });
+
+  test('deleting the account calls the server and wipes local data', () async {
+    final auth = container.read(authProvider.notifier);
+    await auth.signIn('demo@museum-ar.test', 'Demo-Museum-2026');
+    await container
+        .read(guestProvider.notifier)
+        .toggle('10000000-0000-4000-8000-000000000003');
+    final prefs = container.read(preferencesProvider);
+    expect(prefs.getKeys().where((k) => k.startsWith('user.v1.')), isNotEmpty);
+    await auth.deleteAccount();
+    expect(fake.deleted, isTrue);
+    expect(container.read(authProvider), isNull);
+    expect(prefs.getKeys().where((k) => k.startsWith('user.v1.')), isEmpty);
+    expect(prefs.getString('auth.v1'), isNull);
+  });
+
+  test('a refused deletion keeps the session and says why', () async {
+    fake.deleteRefusedAsDemo = true;
+    final auth = container.read(authProvider.notifier);
+    await auth.signIn('demo@museum-ar.test', 'Demo-Museum-2026');
+    await expectLater(
+      auth.deleteAccount(),
+      throwsA(
+        isA<AuthException>().having(
+          (e) => e.problem,
+          'problem',
+          AuthProblem.demoAccount,
+        ),
+      ),
+    );
+    expect(container.read(authProvider), isNotNull);
   });
 
   test('without Supabase settings the app stays guest-only', () {
